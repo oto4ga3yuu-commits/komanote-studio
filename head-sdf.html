@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D頭部SDF｜コマノート STUDIO</title>
+<style>
+  :root{color-scheme:dark;--bg:#25282c;--panel:#2c3035;--line:#454b52;--text:#f2f4f6;--muted:#aeb6bf;--accent:#a9c18f}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}
+  #app{display:flex;flex-direction:column;height:100%}
+  header{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  header .title{font-weight:700;font-size:15px;margin-right:auto}
+  button{border:1px solid var(--line);background:#34383e;color:var(--text);border-radius:10px;min-height:44px;padding:8px 12px;cursor:pointer;font:inherit}
+  button.active{background:var(--accent);color:#14181f;border-color:var(--accent);font-weight:700}
+  #stage{flex:1;position:relative;min-height:0}
+  #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  .bar{display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--panel);border-top:1px solid var(--line);flex-wrap:wrap}
+  .bar .label{color:var(--muted);font-size:12px}
+  .swatch{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);padding:0}
+  .swatch.active{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+  input[type=range]{accent-color:var(--accent)}
+  .hint{position:absolute;left:10px;bottom:10px;background:rgba(20,22,25,.72);color:var(--muted);padding:6px 10px;border-radius:8px;font-size:12px;pointer-events:none}
+  .panel{display:none;padding:10px;background:var(--panel);border-top:1px solid var(--line)}
+  .panel.open{display:block}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 16px;margin-top:8px}
+  .grid label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted)}
+  .grid input[type=range]{width:100%}
+  .presetRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .presetRow .label{color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <span class="title">3D頭部（SDF造形）</span>
+    <button id="drawToggle">描く：OFF</button>
+    <button id="skelBtn">骨格</button>
+    <button id="faceBtn">顔と光</button>
+    <button id="spinBtn">自動回転</button>
+    <button id="undoBtn">元に戻す</button>
+    <button id="clearBtn">全消去</button>
+  </header>
+  <div id="skelPanel" class="panel">
+    <div class="presetRow">
+      <span class="label">骨格プリセット</span>
+      <button data-preset="anime">アニメ</button>
+      <button data-preset="standard">標準成人</button>
+      <button data-preset="bishonen">美少年</button>
+      <button data-preset="girl">少女</button>
+      <button data-preset="man">男性（角張り）</button>
+      <button data-preset="child">子供</button>
+    </div>
+    <div class="grid">
+      <label>頭の横幅<input type="range" id="p_headW" min="0.88" max="1.12" step="0.01"></label>
+      <label>頭の縦の長さ<input type="range" id="p_headH" min="0.94" max="1.16" step="0.01"></label>
+      <label>下顔の短さ<input type="range" id="p_face" min="0.85" max="1.15" step="0.01"></label>
+      <label>あごの丸み<input type="range" id="p_chin" min="0.80" max="1.25" step="0.01"></label>
+      <label>頬の張り<input type="range" id="p_cheek" min="0.90" max="1.12" step="0.01"></label>
+      <label>鼻の大きさ<input type="range" id="p_nose" min="0.70" max="1.40" step="0.01"></label>
+      <label>目の大きさ<input type="range" id="p_eye" min="0.80" max="1.30" step="0.01"></label>
+      <label>首の太さ<input type="range" id="p_neckW" min="0.80" max="1.25" step="0.01"></label>
+    </div>
+  </div>
+  <div id="facePanel" class="panel">
+    <div class="presetRow">
+      <button id="facePartsBtn" class="active">顔パーツ表示：ON</button>
+      <span class="label">目の造形と眉・口のガイドの表示</span>
+    </div>
+    <div class="grid">
+      <label>顔の向き（上下）<input type="range" id="f_pitch" min="-35" max="35" step="1" value="0"></label>
+      <label>顔の向き（左右）<input type="range" id="f_yaw" min="-70" max="70" step="1" value="0"></label>
+      <label>顔の向き（傾き）<input type="range" id="f_roll" min="-30" max="30" step="1" value="0"></label>
+      <label>光の向き（水平）<input type="range" id="l_az" min="-180" max="180" step="1" value="35"></label>
+      <label>光の高さ<input type="range" id="l_el" min="5" max="85" step="1" value="40"></label>
+      <label>光の強さ<input type="range" id="l_int" min="0.2" max="2.0" step="0.1" value="1.0"></label>
+      <label>パース（画角）<input type="range" id="c_fov" min="20" max="60" step="1" value="36"></label>
+      <label>頭の不透明度<input type="range" id="c_op" min="0.25" max="1" step="0.05" value="1"></label>
+    </div>
+  </div>
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <div class="hint">ドラッグで回転、ピンチで拡大。ペンではそのまま描けます。「描く」をONにすると指でも描けます</div>
+  </div>
+  <div class="bar">
+    <span class="label">色</span>
+    <button class="swatch active" data-color="#222222" style="background:#222222" aria-label="黒"></button>
+    <button class="swatch" data-color="#c62f3b" style="background:#c62f3b" aria-label="赤"></button>
+    <button class="swatch" data-color="#2456c8" style="background:#2456c8" aria-label="青"></button>
+    <button class="swatch" data-color="#ffffff" style="background:#ffffff" aria-label="白"></button>
+    <button id="eraserBtn">消しゴム</button>
+    <span class="label">太さ</span>
+    <input id="sizeRange" type="range" min="2" max="40" value="10" style="flex:1;min-width:90px">
+    <button id="pinView">この角度を参照に留める</button>
+    <button id="saveView">この角度をPNG保存</button>
+  </div>
+  <div id="refBoard" style="display:none;gap:8px;padding:8px 10px;background:var(--panel);border-top:1px solid var(--line);overflow-x:auto;align-items:flex-start">
+    <span class="label" style="color:var(--muted);font-size:12px;white-space:nowrap;padding-top:6px">参照中の角度</span>
+    <div id="refItems" style="display:flex;gap:8px"></div>
+  </div>
+</div>
+
+<canvas id="paintCv" width="1024" height="1024" style="display:none"></canvas>
+
+<script>
+'use strict';
+/* ============ SDF頭部：フラグメントシェーダーでレイマーチング描画 ============ */
+const canvas = document.getElementById('gl');
+const gl = canvas.getContext('webgl', {preserveDrawingBuffer: true, antialias: true});
+if (!gl) { document.querySelector('.hint').textContent = 'この端末ではWebGLが使えませんでした'; throw new Error('no webgl'); }
+
+const VERT = `
+attribute vec2 aPos;
+void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }
+`;
+
+const FRAG = `
+precision highp float;
+uniform vec2 uRes;
+uniform vec3 uCamPos;
+uniform vec3 uCamRight;
+uniform vec3 uCamUp;
+uniform vec3 uCamFwd;
+uniform float uTanFov;
+uniform vec3 uLightDir;
+uniform float uLightInt;
+uniform float uOpacity;
+uniform float uFaceParts;
+uniform sampler2D uPaint;
+uniform vec3 uHeadRot;   // 顔の向き pitch,yaw,roll (rad)
+// 骨格パラメータ
+uniform float uHeadW;   // 横幅
+uniform float uHeadH;   // 縦
+uniform float uFace;    // 下顔の短さ（小さいほど下顔が短い）
+uniform float uChin;    // あごの丸み（大きいほど丸い・短い）
+uniform float uCheek;   // 頬
+uniform float uNose;    // 鼻
+uniform float uEye;     // 目
+uniform float uNeckW;   // 首
+
+float sdEllipsoid(vec3 p, vec3 r){
+  float k0 = length(p / r);
+  float k1 = length(p / (r * r));
+  return k0 * (k0 - 1.0) / k1;
+}
+float smin(float a, float b, float k){
+  float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+  return mix(b, a, h) - k * h * (1.0 - h);
+}
+float smax(float a, float b, float k){ return -smin(-a, -b, k); }
+mat3 rotX(float a){ float c=cos(a),s=sin(a); return mat3(1.,0.,0., 0.,c,s, 0.,-s,c); }
+mat3 rotY(float a){ float c=cos(a),s=sin(a); return mat3(c,0.,-s, 0.,1.,0., s,0.,c); }
+mat3 rotZ(float a){ float c=cos(a),s=sin(a); return mat3(c,s,0., -s,c,0., 0.,0.,1.); }
+
+// 頭部のSDF。戻り値：x=距離, y=素材ID(0肌 1目白 2虹彩 3眉・まつ毛 4唇 5耳内)
+vec2 headSDF(vec3 p){
+  // 顔の向きを適用
+  p = rotZ(uHeadRot.z) * rotX(uHeadRot.x) * rotY(uHeadRot.y) * p;
+  float W = uHeadW, H = uHeadH;
+  // 頭蓋：球形に近い楕円体
+  float d = sdEllipsoid(p - vec3(0.0, 0.16, -0.12), vec3(0.83 * W, 0.84 * H, 0.88));
+  // 顔の塊（中顔）
+  d = smin(d, sdEllipsoid(p - vec3(0.0, -0.18, 0.12), vec3(0.70 * W, 0.62, 0.62)), 0.22);
+  // 下顔・あご：短く丸く
+  float chinY = -0.52 * uFace;
+  d = smin(d, sdEllipsoid(p - vec3(0.0, chinY, 0.14), vec3(0.46 * W * (2.0 - uChin) * 0.62 + 0.20, 0.34 * uChin, 0.44)), 0.20);
+  // 頬（左右）
+  float cheek = sdEllipsoid(p - vec3(0.44 * W, -0.16, 0.18), vec3(0.30 * uCheek, 0.30, 0.30));
+  d = smin(d, cheek, 0.18);
+  cheek = sdEllipsoid(p - vec3(-0.44 * W, -0.16, 0.18), vec3(0.30 * uCheek, 0.30, 0.30));
+  d = smin(d, cheek, 0.18);
+  // 眉の稜線
+  d = smin(d, sdEllipsoid(p - vec3(0.0, 0.20, 0.52), vec3(0.44 * W, 0.10, 0.18)), 0.14);
+  // 鼻：小さく低い（鼻筋＋鼻先）
+  d = smin(d, sdEllipsoid(p - vec3(0.0, -0.10, 0.74), vec3(0.08 * uNose, 0.22, 0.10)), 0.07);
+  d = smin(d, sdEllipsoid(p - vec3(0.0, -0.26, 0.88), vec3(0.075 * uNose, 0.06, 0.065)), 0.06);
+  // 耳：側面に沿う薄型
+  float earR = 0.0;
+  {
+    vec3 ep = p - vec3(0.845 * W, -0.05, -0.10);
+    float e = sdEllipsoid(ep, vec3(0.045, 0.17, 0.125));
+    d = smin(d, e, 0.05);
+    vec3 ep2 = p - vec3(-0.845 * W, -0.05, -0.10);
+    e = sdEllipsoid(ep2, vec3(0.045, 0.17, 0.125));
+    d = smin(d, e, 0.05);
+  }
+  // 首：頭幅の約4割
+  float neck = sdEllipsoid(p - vec3(0.0, -1.02, -0.02), vec3(0.30 * uNeckW, 0.55, 0.30 * uNeckW));
+  d = smin(d, neck, 0.16);
+  // 僧帽筋
+  d = smin(d, sdEllipsoid(p - vec3(0.0, -1.38, -0.02), vec3(0.78, 0.30, 0.52)), 0.18);
+
+  float mat = 0.0;
+  if (uFaceParts > 0.5){
+    // 目の白目：表面に埋め込んだ浅い楕円体（突出させない）
+    for (int s = -1; s <= 1; s += 2){
+      vec3 ec = vec3(float(s) * 0.315 * W, -0.01, 0.70);
+      float ew = sdEllipsoid(p - ec, vec3(0.165 * uEye, 0.125 * uEye, 0.06));
+      if (ew < 0.012 && d < 0.02) mat = 1.0;
+      // 虹彩
+      float ir = sdEllipsoid(p - (ec + vec3(0.0, -0.005, 0.035)), vec3(0.062 * uEye, 0.075 * uEye, 0.03));
+      if (ir < 0.012 && d < 0.02) mat = 2.0;
+    }
+  }
+  return vec2(d, mat);
+}
+
+// テクスチャ（ガイド線・描画）用の球面UV
+vec2 sphUV(vec3 p){
+  vec3 q = rotZ(uHeadRot.z) * rotX(uHeadRot.x) * rotY(uHeadRot.y) * p;
+  float u = atan(q.x, q.z) / 6.2831853 + 0.5;
+  float v = acos(clamp(q.y / max(length(q), 0.001), -1.0, 1.0)) / 3.14159265;
+  return vec2(u, v);
+}
+
+vec3 calcNormal(vec3 p){
+  float e = 0.0018;
+  vec2 d0 = headSDF(p);
+  float dx = headSDF(p + vec3(e,0.,0.)).x - d0.x;
+  float dy = headSDF(p + vec3(0.,e,0.)).x - d0.x;
+  float dz = headSDF(p + vec3(0.,0.,e)).x - d0.x;
+  return normalize(vec3(dx, dy, dz));
+}
+
+void main(){
+  vec2 ndc = (gl_FragCoord.xy * 2.0 - uRes) / uRes.y;
+  vec3 ro = uCamPos;
+  vec3 rd = normalize(uCamFwd + (ndc.x * uCamRight + ndc.y * uCamUp) * uTanFov);
+  float t = 0.0;
+  float hitMat = -1.0;
+  vec3 hp = vec3(0.0);
+  for (int i = 0; i < 128; i++){
+    hp = ro + rd * t;
+    vec2 d = headSDF(hp);
+    if (d.x < 0.0016 * max(1.0, t * 0.35)){ hitMat = d.y; break; }
+    t += d.x * 0.9;
+    if (t > 30.0) break;
+  }
+  vec3 bg = vec3(0.315, 0.33, 0.355);
+  if (hitMat < -0.5){ gl_FragColor = vec4(bg, 1.0); return; }
+  vec3 n = calcNormal(hp);
+  vec3 base = vec3(0.855, 0.83, 0.80);
+  if (hitMat > 0.5 && hitMat < 1.5) base = vec3(0.96, 0.95, 0.93);
+  if (hitMat > 1.5 && hitMat < 2.5) base = vec3(0.23, 0.15, 0.13);
+  // ガイド線と手描き（球面UVで合成テクスチャを引く）
+  vec2 uv = sphUV(normalize(hp - vec3(0.0, 0.0, 0.0)));
+  vec4 paint = texture2D(uPaint, uv);
+  base = mix(base, paint.rgb, paint.a);
+  float diff = max(dot(n, uLightDir), 0.0);
+  float amb = 0.42 + 0.20 * (n.y * 0.5 + 0.5);
+  vec3 col = base * (amb + diff * uLightInt * 0.85);
+  // 柔らかい輪郭光
+  float rim = pow(1.0 - max(dot(n, -rd), 0.0), 3.0);
+  col += rim * 0.06;
+  gl_FragColor = vec4(mix(bg, col, uOpacity), 1.0);
+}
+`;
+
+function makeShader(type, src){
+  const sh = gl.createShader(type);
+  gl.shaderSource(sh, src);
+  gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+  return sh;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, makeShader(gl.VERTEX_SHADER, VERT));
+gl.attachShader(prog, makeShader(gl.FRAGMENT_SHADER, FRAG));
+gl.linkProgram(prog);
+if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+gl.useProgram(prog);
+const buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+const aPos = gl.getAttribLocation(prog, 'aPos');
+gl.enableVertexAttribArray(aPos);
+gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+const U = {};
+for (const name of ['uRes','uCamPos','uCamRight','uCamUp','uCamFwd','uTanFov','uLightDir','uLightInt','uOpacity','uFaceParts','uPaint','uHeadRot','uHeadW','uHeadH','uFace','uChin','uCheek','uNose','uEye','uNeckW']) U[name] = gl.getUniformLocation(prog, name);
+
+/* ============ ガイド＋描画テクスチャ ============ */
+const paintCv = document.getElementById('paintCv');
+const pctx = paintCv.getContext('2d');
+const TW = 1024, TH = 1024;
+function uvOf(dir){ // 方向ベクトル→テクスチャ座標（シェーダーの sphUV と一致）
+  const u = Math.atan2(dir.x, dir.z) / (Math.PI * 2) + 0.5;
+  const len = Math.hypot(dir.x, dir.y, dir.z) || 1;
+  const v = Math.acos(Math.max(-1, Math.min(1, dir.y / len))) / Math.PI;
+  return {x: u * TW, y: v * TH};
+}
+let facePartsOn = true;
+function drawGuides(){
+  // ガイドは描画レイヤーとは別のオフスクリーンに描き、合成する
+  gctx.clearRect(0, 0, TW, TH);
+  if (!facePartsOn) return;
+  const ink = 'rgba(70,58,52,0.85)';
+  gctx.strokeStyle = ink; gctx.fillStyle = ink; gctx.lineCap = 'round';
+  const P = params;
+  for (const s of [-1, 1]){
+    const e = uvOf({x: s * 0.315 * P.headW, y: -0.01, z: 0.70});
+    const ew = 44 * P.eye, eh = 44 * P.eye;
+    gctx.fillStyle = 'rgba(250,248,244,0.95)';
+    gctx.beginPath(); gctx.ellipse(e.x, e.y, ew, eh, 0, 0, Math.PI * 2); gctx.fill();
+    gctx.fillStyle = 'rgba(96,62,44,0.95)';
+    gctx.beginPath(); gctx.ellipse(e.x, e.y - 1, ew * 0.55, eh * 0.98, 0, 0, Math.PI * 2); gctx.fill();
+    gctx.fillStyle = 'rgba(24,16,12,0.95)';
+    gctx.beginPath(); gctx.ellipse(e.x, e.y - 1, ew * 0.27, eh * 0.54, 0, 0, Math.PI * 2); gctx.fill();
+    gctx.fillStyle = 'rgba(255,255,255,0.95)';
+    gctx.beginPath(); gctx.arc(e.x - ew * 0.15, e.y - eh * 0.22, ew * 0.12, 0, Math.PI * 2); gctx.fill();
+    gctx.strokeStyle = 'rgba(43,32,28,0.45)'; gctx.lineWidth = 3;
+    gctx.beginPath(); gctx.ellipse(e.x, e.y, ew, eh, 0, Math.PI * 0.15, Math.PI * 0.85); gctx.stroke();
+    gctx.strokeStyle = ink; gctx.lineWidth = 14;
+    gctx.beginPath(); gctx.ellipse(e.x, e.y - 2, ew + 2, eh, 0, Math.PI * 1.04, Math.PI * 1.96); gctx.stroke();
+    gctx.strokeStyle = ink;
+    const b = uvOf({x: s * 0.33 * P.headW, y: 0.26, z: 0.60});
+    gctx.lineWidth = 8;
+    gctx.beginPath(); gctx.ellipse(b.x, b.y, 52, 22, 0, Math.PI * 1.15, Math.PI * 1.85); gctx.stroke();
+  }
+  const m = uvOf({x: 0, y: -0.44, z: 0.65});
+  gctx.lineWidth = 7;
+  gctx.beginPath(); gctx.ellipse(m.x, m.y, 30, 13, 0, Math.PI * 0.12, Math.PI * 0.88); gctx.stroke();
+}
+const guideCv = document.createElement('canvas'); guideCv.width = TW; guideCv.height = TH;
+const gctx = guideCv.getContext('2d');
+const compCv = document.createElement('canvas'); compCv.width = TW; compCv.height = TH;
+const cctx = compCv.getContext('2d');
+const paintTex = gl.createTexture();
+function uploadTex(){
+  cctx.clearRect(0, 0, TW, TH);
+  cctx.drawImage(guideCv, 0, 0);
+  cctx.drawImage(paintCv, 0, 0);
+  gl.bindTexture(gl.TEXTURE_2D, paintTex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, compCv);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+}
+
+/* ============ パラメータ ============ */
+const params = { headW: 1.00, headH: 1.00, face: 1.00, chin: 1.00, cheek: 1.00, nose: 1.00, eye: 1.00, neckW: 1.00 };
+const PRESETS = {
+  anime:    { headW:1.00, headH:1.00, face:0.96, chin:1.08, cheek:1.02, nose:0.92, eye:1.12, neckW:0.92 },
+  standard: { headW:1.00, headH:1.04, face:1.05, chin:0.95, cheek:0.98, nose:1.05, eye:0.95, neckW:1.05 },
+  bishonen: { headW:0.94, headH:1.05, face:1.02, chin:1.05, cheek:0.95, nose:1.00, eye:1.05, neckW:0.88 },
+  girl:     { headW:0.99, headH:0.98, face:0.93, chin:1.12, cheek:1.06, nose:0.85, eye:1.20, neckW:0.88 },
+  man:      { headW:1.05, headH:1.05, face:1.08, chin:0.85, cheek:0.96, nose:1.15, eye:0.90, neckW:1.18 },
+  child:    { headW:1.02, headH:0.94, face:0.88, chin:1.18, cheek:1.08, nose:0.78, eye:1.22, neckW:0.85 }
+};
+Object.assign(params, PRESETS.anime);
+
+/* ============ カメラと入力 ============ */
+let yaw = 0.0, pitch = 0.06, dist = 4.4, fov = 36;
+let facePitch = 0, faceYaw = 0, faceRoll = 0;
+let lightAz = 35, lightEl = 40, lightInt = 1.0, opacity = 1.0;
+let autoSpin = false;
+
+function render(){
+  const w = canvas.width, h = canvas.height;
+  gl.viewport(0, 0, w, h);
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const camPos = [sy * cp * dist, sp * dist + 0.05, cy * cp * dist];
+  const fwd = [-camPos[0], 0.05 - camPos[1], -camPos[2]];
+  const fl = Math.hypot(...fwd); const F = [fwd[0]/fl, fwd[1]/fl, fwd[2]/fl];
+  let R = [-F[2], 0, F[0]]; const rl = Math.hypot(...R) || 1; R = [R[0]/rl, 0, R[2]/rl];
+  const Uv = [R[1]*F[2]-R[2]*F[1], R[2]*F[0]-R[0]*F[2], R[0]*F[1]-R[1]*F[0]];
+  gl.uniform2f(U.uRes, w, h);
+  gl.uniform3f(U.uCamPos, ...camPos);
+  gl.uniform3f(U.uCamRight, ...R);
+  gl.uniform3f(U.uCamUp, ...Uv);
+  gl.uniform3f(U.uCamFwd, ...F);
+  gl.uniform1f(U.uTanFov, Math.tan(fov * Math.PI / 360));
+  const la = lightAz * Math.PI/180, le = lightEl * Math.PI/180;
+  gl.uniform3f(U.uLightDir, Math.sin(la)*Math.cos(le), Math.sin(le), Math.cos(la)*Math.cos(le));
+  gl.uniform1f(U.uLightInt, lightInt);
+  gl.uniform1f(U.uOpacity, opacity);
+  gl.uniform1f(U.uFaceParts, facePartsOn ? 1 : 0);
+  gl.uniform3f(U.uHeadRot, facePitch, faceYaw, faceRoll);
+  gl.uniform1f(U.uHeadW, params.headW);
+  gl.uniform1f(U.uHeadH, params.headH);
+  gl.uniform1f(U.uFace, params.face);
+  gl.uniform1f(U.uChin, params.chin);
+  gl.uniform1f(U.uCheek, params.cheek);
+  gl.uniform1f(U.uNose, params.nose);
+  gl.uniform1f(U.uEye, params.eye);
+  gl.uniform1f(U.uNeckW, params.neckW);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, paintTex);
+  gl.uniform1i(U.uPaint, 0);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+/* CPU側レイマーチ（描画ヒット判定用）：シェーダーと同じSDFをJSで再実装 */
+function sdEllipsoid(px, py, pz, cx, cy, cz, rx, ry, rz){
+  const x = (px-cx)/rx, y = (py-cy)/ry, z = (pz-cz)/rz;
+  const k0 = Math.hypot(x, y, z);
+  const x2 = (px-cx)/(rx*rx), y2 = (py-cy)/(ry*ry), z2 = (pz-cz)/(rz*rz);
+  const k1 = Math.hypot(x2, y2, z2);
+  return k0 * (k0 - 1) / k1;
+}
+function smin(a, b, k){ const h = Math.max(0, Math.min(1, 0.5 + 0.5 * (b - a) / k)); return (1-h)*b + h*a - k*h*(1-h); }
+function headSDFjs(px, py, pz){
+  // 顔の向き（逆回転は省略：描画はカメラ正面付近で行う前提、向き適用時は近似）
+  const P = params, W = P.headW, H = P.headH;
+  let d = sdEllipsoid(px, py, pz, 0, 0.16, -0.12, 0.83*W, 0.84*H, 0.88);
+  d = smin(d, sdEllipsoid(px, py, pz, 0, -0.18, 0.12, 0.70*W, 0.62, 0.62), 0.22);
+  const chinY = -0.52 * P.face;
+  d = smin(d, sdEllipsoid(px, py, pz, 0, chinY, 0.14, 0.46*W*(2.0-P.chin)*0.62+0.20, 0.34*P.chin, 0.44), 0.20);
+  d = smin(d, sdEllipsoid(px, py, pz, 0.44*W, -0.16, 0.18, 0.30*P.cheek, 0.30, 0.30), 0.18);
+  d = smin(d, sdEllipsoid(px, py, pz, -0.44*W, -0.16, 0.18, 0.30*P.cheek, 0.30, 0.30), 0.18);
+  d = smin(d, sdEllipsoid(px, py, pz, 0, 0.20, 0.52, 0.44*W, 0.10, 0.18), 0.14);
+  d = smin(d, sdEllipsoid(px, py, pz, 0, -0.10, 0.74, 0.08*P.nose, 0.22, 0.10), 0.07);
+  d = smin(d, sdEllipsoid(px, py, pz, 0, -0.26, 0.88, 0.075*P.nose, 0.06, 0.065), 0.06);
+  d = smin(d, sdEllipsoid(px, py, pz, 0.845*W, -0.05, -0.10, 0.045, 0.17, 0.125), 0.05);
+  d = smin(d, sdEllipsoid(px, py, pz, -0.845*W, -0.05, -0.10, 0.045, 0.17, 0.125), 0.05);
+  d = smin(d, sdEllipsoid(px, py, pz, 0, -1.02, -0.02, 0.30*P.neckW, 0.55, 0.30*P.neckW), 0.16);
+  d = smin(d, sdEllipsoid(px, py, pz, 0, -1.38, -0.02, 0.78, 0.30, 0.52), 0.18);
+  return d;
+}
+function pickPoint(clientX, clientY){
+  const r = canvas.getBoundingClientRect();
+  const nx = ((clientX - r.left) / r.width) * 2 - 1;
+  const ny = -(((clientY - r.top) / r.height) * 2 - 1);
+  const aspect = r.width / r.height;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const camPos = [sy*cp*dist, sp*dist + 0.05, cy*cp*dist];
+  let F = [-camPos[0], 0.05 - camPos[1], -camPos[2]];
+  const fl = Math.hypot(...F); F = F.map(v => v / fl);
+  let R = [-F[2], 0, F[0]]; const rl = Math.hypot(...R) || 1; R = R.map(v => v / rl);
+  const Uv = [R[1]*F[2]-R[2]*F[1], R[2]*F[0]-R[0]*F[2], R[0]*F[1]-R[1]*F[0]];
+  const tanF = Math.tan(fov * Math.PI / 360);
+  let rd = [0,1,2].map(i => F[i] + (nx * aspect * R[i] + ny * Uv[i]) * tanF);
+  const dl = Math.hypot(...rd); rd = rd.map(v => v / dl);
+  let t = 0;
+  for (let i = 0; i < 160; i++){
+    const p = [camPos[0] + rd[0]*t, camPos[1] + rd[1]*t, camPos[2] + rd[2]*t];
+    const d = headSDFjs(p[0], p[1], p[2]);
+    if (d < 0.002) return p;
+    t += d * 0.9;
+    if (t > 30) return null;
+  }
+  return null;
+}
+
+/* 入力：回転・ピンチ・描画 */
+let drawFinger = false, painting = false, lastPt = null;
+let color = '#222222', brush = 10, erasing = false;
+const pointers = new Map();
+let pinchDist = 0;
+canvas.addEventListener('pointerdown', e => {
+  pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  if (pointers.size === 2){
+    const [a, b] = [...pointers.values()];
+    pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
+    painting = false;
+    return;
+  }
+  const canPaint = (e.pointerType === 'pen') || drawFinger;
+  if (canPaint){
+    const p = pickPoint(e.clientX, e.clientY);
+    if (p){ painting = true; drawAt(p, null); lastPt = p; }
+  }
+});
+canvas.addEventListener('pointermove', e => {
+  if (!pointers.has(e.pointerId)) return;
+  const prev = pointers.get(e.pointerId);
+  const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+  pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  if (pointers.size === 2){
+    const [a, b] = [...pointers.values()];
+    const nd = Math.hypot(a.x - b.x, a.y - b.y);
+    if (pinchDist > 0) dist = Math.max(2.4, Math.min(8, dist * pinchDist / nd));
+    pinchDist = nd;
+    return;
+  }
+  if (painting){
+    const p = pickPoint(e.clientX, e.clientY);
+    if (p){ drawAt(p, lastPt); lastPt = p; }
+  } else {
+    yaw -= dx * 0.007;
+    pitch = Math.max(-1.2, Math.min(1.2, pitch + dy * 0.007));
+  }
+});
+function endPointer(e){
+  pointers.delete(e.pointerId);
+  if (painting && pointers.size === 0){ painting = false; lastPt = null; snapshot(); }
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('wheel', e => { e.preventDefault(); dist = Math.max(2.4, Math.min(8, dist * (1 + Math.sign(e.deltaY) * 0.08))); }, {passive: false});
+
+const history = [];
+function snapshot(){ history.push(pctx.getImageData(0, 0, TW, TH)); if (history.length > 30) history.shift(); }
+function drawAt(p, from){
+  const dir = {x: p[0], y: p[1], z: p[2]};
+  const uv = uvOf(dir);
+  pctx.globalCompositeOperation = erasing ? 'destination-out' : 'source-over';
+  pctx.strokeStyle = color; pctx.fillStyle = color;
+  pctx.lineWidth = brush; pctx.lineCap = 'round'; pctx.lineJoin = 'round';
+  if (from){
+    const uv0 = uvOf({x: from[0], y: from[1], z: from[2]});
+    if (Math.abs(uv.x - uv0.x) < TW / 2){
+      pctx.beginPath(); pctx.moveTo(uv0.x, uv0.y); pctx.lineTo(uv.x, uv.y); pctx.stroke();
+    }
+  } else {
+    pctx.beginPath(); pctx.arc(uv.x, uv.y, brush / 2, 0, Math.PI * 2); pctx.fill();
+  }
+  pctx.globalCompositeOperation = 'source-over';
+  uploadTex();
+}
+
+/* UI */
+const drawToggle = document.getElementById('drawToggle');
+drawToggle.onclick = () => {
+  drawFinger = !drawFinger;
+  drawToggle.textContent = drawFinger ? '描く：ON' : '描く：OFF';
+  drawToggle.classList.toggle('active', drawFinger);
+};
+document.getElementById('spinBtn').onclick = e => { autoSpin = !autoSpin; e.currentTarget.classList.toggle('active', autoSpin); };
+document.getElementById('undoBtn').onclick = () => { if (history.length > 1){ history.pop(); pctx.putImageData(history[history.length - 1], 0, 0); uploadTex(); } };
+document.getElementById('clearBtn').onclick = () => { pctx.clearRect(0, 0, TW, TH); uploadTex(); snapshot(); };
+document.querySelectorAll('.swatch').forEach(b => b.onclick = () => {
+  color = b.dataset.color; erasing = false;
+  document.getElementById('eraserBtn').classList.remove('active');
+  document.querySelectorAll('.swatch').forEach(x => x.classList.toggle('active', x === b));
+});
+document.getElementById('eraserBtn').onclick = e => { erasing = true; e.currentTarget.classList.add('active'); document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active')); };
+document.getElementById('sizeRange').oninput = e => brush = +e.target.value;
+function togglePanel(btnId, panelId){
+  const btn = document.getElementById(btnId), panel = document.getElementById(panelId);
+  btn.onclick = () => { panel.classList.toggle('open'); btn.classList.toggle('active', panel.classList.contains('open')); resize(); };
+}
+togglePanel('skelBtn', 'skelPanel');
+togglePanel('faceBtn', 'facePanel');
+const ids = { headW:'p_headW', headH:'p_headH', face:'p_face', chin:'p_chin', cheek:'p_cheek', nose:'p_nose', eye:'p_eye', neckW:'p_neckW' };
+function syncSliders(){ for (const k in ids) document.getElementById(ids[k]).value = params[k]; }
+syncSliders();
+for (const k in ids) document.getElementById(ids[k]).addEventListener('input', e => { params[k] = +e.target.value; drawGuides(); uploadTex(); });
+document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => { Object.assign(params, PRESETS[b.dataset.preset]); syncSliders(); drawGuides(); uploadTex(); });
+document.getElementById('facePartsBtn').onclick = e => {
+  facePartsOn = !facePartsOn;
+  e.currentTarget.textContent = facePartsOn ? '顔パーツ表示：ON' : '顔パーツ表示：OFF';
+  e.currentTarget.classList.toggle('active', facePartsOn);
+  drawGuides(); uploadTex();
+};
+const D = Math.PI / 180;
+document.getElementById('f_pitch').addEventListener('input', e => facePitch = +e.target.value * D);
+document.getElementById('f_yaw').addEventListener('input', e => faceYaw = +e.target.value * D);
+document.getElementById('f_roll').addEventListener('input', e => faceRoll = +e.target.value * D);
+function applyLight(){ /* 値は変数へ直接反映済み */ }
+document.getElementById('l_az').addEventListener('input', e => lightAz = +e.target.value);
+document.getElementById('l_el').addEventListener('input', e => lightEl = +e.target.value);
+document.getElementById('l_int').addEventListener('input', e => lightInt = +e.target.value);
+document.getElementById('c_fov').addEventListener('input', e => fov = +e.target.value);
+document.getElementById('c_op').addEventListener('input', e => opacity = +e.target.value);
+
+function download(url, name){ const a = document.createElement('a'); a.href = url; a.download = name; a.click(); }
+document.getElementById('saveView').onclick = () => { render(); download(canvas.toDataURL('image/png'), 'head-view.png'); };
+document.getElementById('pinView').onclick = () => {
+  render();
+  const url = canvas.toDataURL('image/png');
+  const board = document.getElementById('refBoard');
+  board.style.display = 'flex';
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'position:relative;flex:0 0 auto';
+  const img = document.createElement('img');
+  img.src = url; img.style.cssText = 'height:110px;border-radius:8px;border:1px solid var(--line);display:block';
+  const del = document.createElement('button');
+  del.textContent = '×'; del.style.cssText = 'position:absolute;top:2px;right:2px;min-height:32px;padding:2px 9px';
+  del.onclick = () => { wrap.remove(); if (!document.getElementById('refItems').children.length) board.style.display = 'none'; };
+  const dl = document.createElement('button');
+  dl.textContent = '保存'; dl.style.cssText = 'position:absolute;bottom:2px;right:2px;min-height:32px;padding:2px 9px';
+  dl.onclick = () => download(url, 'head-reference.png');
+  wrap.appendChild(img); wrap.appendChild(del); wrap.appendChild(dl);
+  document.getElementById('refItems').appendChild(wrap);
+};
+
+function resize(){
+  const stage = document.getElementById('stage');
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (!w || !h) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+}
+new ResizeObserver(resize).observe(document.getElementById('stage'));
+resize();
+drawGuides();
+uploadTex();
+snapshot();
+
+/* 検証用：?view=front|oblique|side で初期角度を固定し、?shot=1 で描画後にPNGを自動ダウンロード */
+const q = new URLSearchParams(location.search);
+if (q.get('view') === 'oblique'){ yaw = 0.6; pitch = 0.12; }
+if (q.get('view') === 'side'){ yaw = Math.PI / 2; pitch = 0.05; }
+if (q.get('view') === 'back'){ yaw = Math.PI; }
+function loop(){
+  if (autoSpin) yaw += 0.008;
+  render();
+  requestAnimationFrame(loop);
+}
+loop();
+if (q.get('shot') === '1'){
+  setTimeout(() => { render(); location.replace(canvas.toDataURL('image/png')); }, 1200);
+}
+</script>
+</body>
+</html>
