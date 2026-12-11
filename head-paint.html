@@ -65,15 +65,6 @@
     <div class="hint">回転モード：1本指ドラッグで自由に回転、ピンチで拡大。ペイント：1本指で描く／2本指で回転・拡大</div>
   </div>
   <div class="bar">
-    <span class="label">視点</span>
-    <button data-view="front">正面</button>
-    <button data-view="left">左</button>
-    <button data-view="right">右</button>
-    <button data-view="back">後ろ</button>
-    <button data-view="top">上</button>
-    <button data-view="under">下</button>
-  </div>
-  <div class="bar">
     <span class="label">色</span>
     <button class="swatch active" data-color="#222222" style="background:#222222" aria-label="黒"></button>
     <button class="swatch" data-color="#c62f3b" style="background:#c62f3b" aria-label="赤"></button>
@@ -332,15 +323,6 @@ document.getElementById('undoBtn').onclick = () => {
 };
 document.getElementById('clearBtn').onclick = () => { tctx.fillStyle = SKIN; tctx.fillRect(0, 0, TEX_W, TEX_H); texture.needsUpdate = true; snapshot(); };
 
-const views = {
-  front: [0, 0.35, 6.1], diagL: [-3.8, 0.7, 3.8], left: [-6.1, 0.35, 0], right: [6.1, 0.35, 0],
-  diagR: [3.8, 0.7, 3.8], back: [0, 0.35, -6.1], top: [0, 5.4, 1.2], under: [0, -3.8, 3.2]
-};
-document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => {
-  const p = views[b.dataset.view];
-  camera.position.set(p[0], p[1], p[2]);
-  controls.target.set(0, 0.1, 0);
-});
 
 function download(url, name){ const a = document.createElement('a'); a.href = url; a.download = name; a.click(); }
 document.getElementById('saveView').onclick = () => { renderer.render(scene, camera); download(renderer.domElement.toDataURL('image/png'), 'head-view.png'); };
