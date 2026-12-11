@@ -209,7 +209,7 @@ neck = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.42, 0.7, 48), neckMat);
 scene.add(neck);
 // 僧帽筋（首から肩への斜面）
 const trap = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 1.05, 0.55, 48), neckMat);
-trap.position.y = -1.62; trap.scale.z = 0.72; scene.add(trap);
+trap.position.y = -1.30; trap.scale.z = 0.72; scene.add(trap);
 // 耳（骨格に追従して再配置する）
 const earMat = new THREE.MeshStandardMaterial({color: 0xd9d4cc, roughness: 0.62});
 let ears = [];
@@ -226,7 +226,7 @@ function buildEars(){
   }
 }
 const base = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.95, 0.16, 48), new THREE.MeshStandardMaterial({color: 0x8f9296, roughness: 0.5, metalness: 0.25}));
-base.position.y = -1.46; scene.add(base);
+base.position.y = -1.72; scene.add(base);
 rebuild();
 
 // 骨格UI
