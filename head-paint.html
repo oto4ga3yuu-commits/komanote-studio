@@ -67,10 +67,8 @@
   <div class="bar">
     <span class="label">視点</span>
     <button data-view="front">正面</button>
-    <button data-view="diagL">斜め左</button>
     <button data-view="left">左</button>
     <button data-view="right">右</button>
-    <button data-view="diagR">斜め右</button>
     <button data-view="back">後ろ</button>
     <button data-view="top">上</button>
     <button data-view="under">下</button>
@@ -84,8 +82,14 @@
     <button id="eraserBtn">消しゴム（地の色）</button>
     <span class="label">太さ</span>
     <input id="sizeRange" type="range" min="2" max="40" value="10" style="flex:1;min-width:90px">
+    <button id="pinView">この角度を参照に留める</button>
     <button id="saveView">この角度をPNG保存</button>
     <button id="saveTex">展開図をPNG保存</button>
+  </div>
+</div>
+  <div id="refBoard" style="display:none;gap:8px;padding:8px 10px;background:var(--panel);border-top:1px solid var(--line);overflow-x:auto;align-items:flex-start">
+    <span class="label" style="color:var(--muted);font-size:12px;white-space:nowrap;padding-top:6px">参照中の角度</span>
+    <div id="refItems" style="display:flex;gap:8px"></div>
   </div>
 </div>
 
@@ -104,7 +108,7 @@ stage.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x50545a);
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-camera.position.set(0, 0.35, 5.4);
+camera.position.set(0, 0.35, 6.1);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
@@ -329,8 +333,8 @@ document.getElementById('undoBtn').onclick = () => {
 document.getElementById('clearBtn').onclick = () => { tctx.fillStyle = SKIN; tctx.fillRect(0, 0, TEX_W, TEX_H); texture.needsUpdate = true; snapshot(); };
 
 const views = {
-  front: [0, 0.35, 5.4], diagL: [-3.8, 0.7, 3.8], left: [-5.4, 0.35, 0], right: [5.4, 0.35, 0],
-  diagR: [3.8, 0.7, 3.8], back: [0, 0.35, -5.4], top: [0, 5.4, 1.2], under: [0, -3.8, 3.2]
+  front: [0, 0.35, 6.1], diagL: [-3.8, 0.7, 3.8], left: [-6.1, 0.35, 0], right: [6.1, 0.35, 0],
+  diagR: [3.8, 0.7, 3.8], back: [0, 0.35, -6.1], top: [0, 5.4, 1.2], under: [0, -3.8, 3.2]
 };
 document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => {
   const p = views[b.dataset.view];
@@ -340,6 +344,25 @@ document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => {
 
 function download(url, name){ const a = document.createElement('a'); a.href = url; a.download = name; a.click(); }
 document.getElementById('saveView').onclick = () => { renderer.render(scene, camera); download(renderer.domElement.toDataURL('image/png'), 'head-view.png'); };
+document.getElementById('pinView').onclick = () => {
+  renderer.render(scene, camera);
+  const url = renderer.domElement.toDataURL('image/png');
+  const board = document.getElementById('refBoard');
+  board.style.display = 'flex';
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'position:relative;flex:0 0 auto';
+  const img = document.createElement('img');
+  img.src = url; img.style.cssText = 'height:110px;border-radius:8px;border:1px solid var(--line);display:block';
+  const del = document.createElement('button');
+  del.textContent = '×'; del.style.cssText = 'position:absolute;top:2px;right:2px;min-height:32px;padding:2px 9px';
+  del.onclick = () => { wrap.remove(); if (!document.getElementById('refItems').children.length) board.style.display = 'none'; };
+  const dl = document.createElement('button');
+  dl.textContent = '保存'; dl.style.cssText = 'position:absolute;bottom:2px;right:2px;min-height:32px;padding:2px 9px';
+  dl.onclick = () => download(url, 'head-reference.png');
+  wrap.appendChild(img); wrap.appendChild(del); wrap.appendChild(dl);
+  document.getElementById('refItems').appendChild(wrap);
+  resize();
+};
 document.getElementById('saveTex').onclick = () => download(texCanvas.toDataURL('image/png'), 'head-texture.png');
 
 function resize(){
