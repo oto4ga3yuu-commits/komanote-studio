@@ -33,8 +33,7 @@
 <div id="app">
   <header>
     <span class="title">3D頭部ペイント</span>
-    <button id="modePaint">ペイント</button>
-    <button id="modeOrbit" class="active">回転</button>
+    <button id="drawToggle">描く：OFF</button>
     <button id="skelBtn">骨格</button>
     <button id="spinBtn">自動回転</button>
     <button id="undoBtn">元に戻す</button>
@@ -62,7 +61,7 @@
     </div>
   </div>
   <div id="stage">
-    <div class="hint">回転モード：1本指ドラッグで自由に回転、ピンチで拡大。ペイント：1本指で描く／2本指で回転・拡大</div>
+    <div class="hint">ドラッグで回転、ピンチで拡大。ペンではそのまま描けます。「描く」をONにすると指でも描けます</div>
   </div>
   <div class="bar">
     <span class="label">色</span>
@@ -110,8 +109,8 @@ controls.enablePan = true;
 controls.screenSpacePanning = true;
 controls.autoRotateSpeed = 2.2;
 // ペイントモードでは1本指は描画、2本指で回転・拡縮
-controls.mouseButtons = { LEFT: null, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
-controls.touches = { ONE: null, TWO: THREE.TOUCH.DOLLY_ROTATE };
+controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE };
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3f45, 0.95));
 const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(2.5, 3, 3.5); scene.add(key);
@@ -244,67 +243,40 @@ function drawAt(uv, from){
   }
   texture.needsUpdate = true;
 }
-let mode = 'paint';
-const el = renderer.domElement;
-el.addEventListener('pointerdown', e => {
-  if (mode !== 'paint' || e.isPrimary === false) return;
-  if (e.pointerType === 'touch') return; // タッチの1本目はOrbitControls側と競合させない（マウス/ペンのみ直接描画、タッチは回転優先）
+let drawFinger = false; // 「描く」ONの時だけ指でも描く（既定はクリスタ式：指＝回転、ペン＝描画）
+const el2 = renderer.domElement;
+el2.addEventListener('pointerdown', e => {
+  const canPaint = (e.pointerType === 'pen') || drawFinger;
+  if (!canPaint) return;
   const uv = pickUV(e);
-  if (uv){ painting = true; lastUV = uv; drawAt(uv, null); el.setPointerCapture(e.pointerId); }
+  if (uv){
+    painting = true; lastUV = uv;
+    controls.enabled = false; // 描いている間は回転を止める
+    drawAt(uv, null);
+    try { el2.setPointerCapture(e.pointerId); } catch(_){}
+  }
 });
-el.addEventListener('pointermove', e => {
-  if (!painting || mode !== 'paint') return;
+el2.addEventListener('pointermove', e => {
+  if (!painting) return;
   const uv = pickUV(e);
   if (uv){ drawAt(uv, lastUV); lastUV = uv; }
 });
-el.addEventListener('pointerup', () => { if (painting){ painting = false; lastUV = null; snapshot(); } });
-el.addEventListener('pointercancel', () => { painting = false; lastUV = null; });
+function endPaint(){ if (painting){ painting = false; lastUV = null; controls.enabled = true; snapshot(); } }
+el2.addEventListener('pointerup', endPaint);
+el2.addEventListener('pointercancel', endPaint);
 
-// タッチ描画：ペイントモードでは1本指タッチでも描けるよう、タッチ開始をこちらで処理し、2本指になったら回転へ譲る
-let touchPaintId = null;
-el.addEventListener('touchstart', e => {
-  if (mode !== 'paint') return;
-  if (e.touches.length === 1){
-    const t = e.touches[0];
-    const uv = pickUV(t);
-    if (uv){ touchPaintId = t.identifier; lastUV = uv; drawAt(uv, null); controls.enabled = false; }
-  } else {
-    touchPaintId = null; controls.enabled = true;
-  }
-}, {passive:true});
-el.addEventListener('touchmove', e => {
-  if (touchPaintId === null || mode !== 'paint') return;
-  for (const t of e.touches){
-    if (t.identifier === touchPaintId){
-      const uv = pickUV(t);
-      if (uv){ drawAt(uv, lastUV); lastUV = uv; }
-    }
-  }
-}, {passive:true});
-el.addEventListener('touchend', e => {
-  if (touchPaintId !== null){ snapshot(); }
-  touchPaintId = null; lastUV = null;
-  if (mode === 'paint') controls.enabled = true;
-});
-
-// ---- モード・UI ----
-const modePaint = document.getElementById('modePaint');
-const modeOrbit = document.getElementById('modeOrbit');
-function setMode(m){
-  mode = m;
-  const orbit = (m === 'orbit');
-  controls.mouseButtons = orbit
-    ? { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN }
-    : { LEFT: null, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
-  controls.touches = orbit
-    ? { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE }
-    : { ONE: null, TWO: THREE.TOUCH.DOLLY_ROTATE };
-  modePaint.classList.toggle('active', !orbit);
-  modeOrbit.classList.toggle('active', orbit);
-}
-modePaint.onclick = () => setMode('orbit');
-modeOrbit.onclick = () => setMode('orbit');
-setMode('orbit');
+const drawToggle = document.getElementById('drawToggle');
+drawToggle.onclick = () => {
+  drawFinger = !drawFinger;
+  drawToggle.textContent = drawFinger ? '描く：ON' : '描く：OFF';
+  drawToggle.classList.toggle('active', drawFinger);
+  controls.mouseButtons = drawFinger
+    ? { LEFT: null, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN }
+    : { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+  controls.touches = drawFinger
+    ? { ONE: null, TWO: THREE.TOUCH.DOLLY_ROTATE }
+    : { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE };
+};
 
 document.getElementById('spinBtn').onclick = e => {
   controls.autoRotate = !controls.autoRotate;
