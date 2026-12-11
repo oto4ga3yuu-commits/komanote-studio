@@ -164,9 +164,25 @@ function buildHead(){
       v.z = v.z * (1 - P.jaw * 0.8 * t * t) + 0.10 * t;
     }
     if (v.z < 0) v.z *= 0.94;
-    // 鼻
+    // 眉の稜線（眉弓）：目の上に浅い帯状の隆起
+    const bd = Math.exp(-(Math.pow((v.y - 0.24) / 0.07, 2))) * Math.max(0, 1 - Math.abs(v.x) / (0.62 * P.headW));
+    if (v.z > 0) v.z += 0.022 * bd * Math.max(0, v.z);
+    // 頬骨：頬の外側上部に張り
+    const kd = Math.exp(-(Math.pow((Math.abs(v.x) - 0.52 * P.headW) / 0.20, 2) + Math.pow((v.y - 0.02) / 0.16, 2)));
+    if (v.z > 0) v.z += 0.028 * kd * Math.max(0, v.z);
+    // 側頭部：頭の側面をわずかに平らにして頭蓋の面を作る
+    if (Math.abs(v.x) > 0.55 * P.headW && v.y > 0.15) v.x *= 0.985;
+    // あごの角（エラ）：下あごの後ろ側に角の張り
+    const jd = Math.exp(-(Math.pow((Math.abs(v.x) - 0.46 * P.headW) / 0.17, 2) + Math.pow((v.y + P.face + 0.18) / 0.15, 2)));
+    v.x *= 1 + 0.05 * jd;
+    // あご先：中央下に小さな突き出し
+    const td = Math.exp(-(Math.pow(v.x / 0.20, 2) + Math.pow((v.y + P.headH * 0.94) / 0.14, 2)));
+    if (v.z > 0) v.z += 0.03 * td * Math.max(0, v.z + 0.4);
+    // 鼻：鼻根から鼻先までの稜線つき
     const nd = Math.exp(-(Math.pow(v.x / 0.13, 2) + Math.pow((v.y + 0.08) / 0.20, 2)));
     if (v.z > 0) v.z += P.nose * nd * Math.max(0, v.z);
+    const nd2 = Math.exp(-(Math.pow(v.x / 0.07, 2) + Math.pow((v.y - 0.10) / 0.30, 2)));
+    if (v.z > 0) v.z += P.nose * 0.45 * nd2 * Math.max(0, v.z);
     // 目のくぼみ
     const ed = Math.exp(-(Math.pow((Math.abs(v.x) - 0.34 * P.headW) / 0.16, 2) + Math.pow((v.y - 0.12) / 0.11, 2)));
     if (v.z > 0) v.z -= 0.018 * ed * Math.max(0, v.z);
@@ -182,6 +198,7 @@ function rebuild(){
   head = buildHead();
   scene.add(head);
   if (old){ scene.remove(old); old.geometry.dispose(); }
+  buildEars();
   if (neck){
     neck.scale.set(P.neckW, P.neckL, P.neckW);
     neck.position.y = 0.25 - P.headH - 0.02 + (1 - P.neckL) * 0.35 - 0.33;
@@ -190,6 +207,24 @@ function rebuild(){
 const neckMat = new THREE.MeshStandardMaterial({color: 0xcfccc5, roughness: 0.7});
 neck = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.42, 0.7, 48), neckMat);
 scene.add(neck);
+// 僧帽筋（首から肩への斜面）
+const trap = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 1.05, 0.55, 48), neckMat);
+trap.position.y = -1.62; trap.scale.z = 0.72; scene.add(trap);
+// 耳（骨格に追従して再配置する）
+const earMat = new THREE.MeshStandardMaterial({color: 0xd9d4cc, roughness: 0.62});
+let ears = [];
+function buildEars(){
+  for (const e of ears){ scene.remove(e); e.geometry.dispose(); }
+  ears = [];
+  for (const side of [-1, 1]){
+    const g = new THREE.SphereGeometry(0.16, 24, 18);
+    const m = new THREE.Mesh(g, earMat);
+    m.scale.set(0.38, 1.0, 0.62);
+    m.position.set(side * P.headW * 0.99, 0.22, 0.0);
+    m.rotation.z = side * -0.10;
+    scene.add(m); ears.push(m);
+  }
+}
 const base = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.95, 0.16, 48), new THREE.MeshStandardMaterial({color: 0x8f9296, roughness: 0.5, metalness: 0.25}));
 base.position.y = -1.46; scene.add(base);
 rebuild();
