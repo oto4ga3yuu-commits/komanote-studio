@@ -21,12 +21,13 @@
   .swatch.active{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
   input[type=range]{accent-color:var(--accent)}
   .hint{position:absolute;left:10px;bottom:10px;background:rgba(20,22,25,.72);color:var(--muted);padding:6px 10px;border-radius:8px;font-size:12px;pointer-events:none}
-  #skelPanel{display:none;padding:10px;background:var(--panel);border-top:1px solid var(--line)}
-  #skelPanel.open{display:block}
-  .skelGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 16px;margin-top:8px}
-  .skelGrid label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted)}
-  .skelGrid input[type=range]{width:100%}
-  .presetRow{display:flex;gap:8px;flex-wrap:wrap}
+  .panel{display:none;padding:10px;background:var(--panel);border-top:1px solid var(--line)}
+  .panel.open{display:block}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 16px;margin-top:8px}
+  .grid label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted)}
+  .grid input[type=range]{width:100%}
+  .presetRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .presetRow .label{color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
@@ -35,20 +36,22 @@
     <span class="title">3D頭部ペイント</span>
     <button id="drawToggle">描く：OFF</button>
     <button id="skelBtn">骨格</button>
+    <button id="faceBtn">顔と光</button>
     <button id="spinBtn">自動回転</button>
     <button id="undoBtn">元に戻す</button>
     <button id="clearBtn">全消去</button>
   </header>
-  <div id="skelPanel">
+  <div id="skelPanel" class="panel">
     <div class="presetRow">
-      <span class="label" style="color:var(--muted);font-size:12px">骨格プリセット</span>
+      <span class="label">骨格プリセット</span>
+      <button data-preset="anime">アニメ</button>
       <button data-preset="standard">標準成人</button>
       <button data-preset="bishonen">美少年</button>
       <button data-preset="girl">少女</button>
       <button data-preset="man">男性（角張り）</button>
       <button data-preset="child">子供</button>
     </div>
-    <div class="skelGrid">
+    <div class="grid">
       <label>頭の横幅<input type="range" id="p_headW" min="0.85" max="1.15" step="0.01"></label>
       <label>頭の縦の長さ<input type="range" id="p_headH" min="1.00" max="1.35" step="0.01"></label>
       <label>頭蓋（後頭部）の大きさ<input type="range" id="p_skull" min="0.90" max="1.25" step="0.01"></label>
@@ -58,6 +61,22 @@
       <label>鼻の高さ<input type="range" id="p_nose" min="0.00" max="0.20" step="0.005"></label>
       <label>首の太さ<input type="range" id="p_neckW" min="0.75" max="1.30" step="0.01"></label>
       <label>首の長さ<input type="range" id="p_neckL" min="0.70" max="1.40" step="0.01"></label>
+    </div>
+  </div>
+  <div id="facePanel" class="panel">
+    <div class="presetRow">
+      <button id="facePartsBtn" class="active">顔パーツ表示：ON</button>
+      <span class="label">顔パーツは当たり用ガイドです（目・眉・鼻・口）</span>
+    </div>
+    <div class="grid">
+      <label>顔の向き（上下）<input type="range" id="f_pitch" min="-35" max="35" step="1" value="0"></label>
+      <label>顔の向き（左右）<input type="range" id="f_yaw" min="-70" max="70" step="1" value="0"></label>
+      <label>顔の向き（傾き）<input type="range" id="f_roll" min="-30" max="30" step="1" value="0"></label>
+      <label>光の向き（水平）<input type="range" id="l_az" min="-180" max="180" step="1" value="35"></label>
+      <label>光の高さ<input type="range" id="l_el" min="5" max="85" step="1" value="40"></label>
+      <label>光の強さ<input type="range" id="l_int" min="0" max="2.5" step="0.1" value="1.6"></label>
+      <label>パース（画角）<input type="range" id="c_fov" min="20" max="60" step="1" value="38"></label>
+      <label>頭の不透明度<input type="range" id="c_op" min="0.25" max="1" step="0.05" value="1"></label>
     </div>
   </div>
   <div id="stage">
@@ -76,7 +95,6 @@
     <button id="saveView">この角度をPNG保存</button>
     <button id="saveTex">展開図をPNG保存</button>
   </div>
-</div>
   <div id="refBoard" style="display:none;gap:8px;padding:8px 10px;background:var(--panel);border-top:1px solid var(--line);overflow-x:auto;align-items:flex-start">
     <span class="label" style="color:var(--muted);font-size:12px;white-space:nowrap;padding-top:6px">参照中の角度</span>
     <div id="refItems" style="display:flex;gap:8px"></div>
@@ -103,32 +121,39 @@ camera.position.set(0, 0.35, 6.1);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.target.set(0, 0.1, 0);
-controls.minDistance = 2.2; controls.maxDistance = 8;
-controls.enabled = true;
+controls.minDistance = 2.2; controls.maxDistance = 9;
 controls.enablePan = true;
 controls.screenSpacePanning = true;
-controls.autoRotateSpeed = 2.2;
-// ペイントモードでは1本指は描画、2本指で回転・拡縮
 controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
 controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE };
+controls.autoRotateSpeed = 2.2;
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3f45, 0.95));
-const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(2.5, 3, 3.5); scene.add(key);
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
+scene.add(keyLight);
 const fill = new THREE.DirectionalLight(0xdfe8ff, 0.5); fill.position.set(-3, 1, -2); scene.add(fill);
+function setLight(azDeg, elDeg, inten){
+  const az = azDeg * Math.PI / 180, el = elDeg * Math.PI / 180;
+  keyLight.position.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(5);
+  keyLight.intensity = inten;
+}
+setLight(35, 40, 1.6);
 
-// ---- 描画用テクスチャ ----
+// テクスチャ（地＋顔パーツ）と描画レイヤーの合成
 const TEX_W = 1024, TEX_H = 1024;
-const texCanvas = document.createElement('canvas'); texCanvas.width = TEX_W; texCanvas.height = TEX_H;
-const tctx = texCanvas.getContext('2d');
 const SKIN = '#d9d4cc';
-tctx.fillStyle = SKIN; tctx.fillRect(0, 0, TEX_W, TEX_H);
+function makeCanvas(){ const c = document.createElement('canvas'); c.width = TEX_W; c.height = TEX_H; return c; }
+const baseCanvas = makeCanvas(); const bctx = baseCanvas.getContext('2d');
+const paintCanvas = makeCanvas(); const pctx = paintCanvas.getContext('2d');
+const texCanvas = makeCanvas(); const tctx = texCanvas.getContext('2d');
 const texture = new THREE.CanvasTexture(texCanvas);
 texture.colorSpace = THREE.SRGBColorSpace;
-const headMat = new THREE.MeshStandardMaterial({map: texture, roughness: 0.62, metalness: 0.02});
+function compose(){ tctx.clearRect(0,0,TEX_W,TEX_H); tctx.drawImage(baseCanvas,0,0); tctx.drawImage(paintCanvas,0,0); texture.needsUpdate = true; }
 
-// ---- 骨格パラメータ ----
-const P = { headW:1.00, headH:1.18, skull:1.00, face:0.35, jaw:0.38, cheek:1.00, nose:0.10, neckW:1.00, neckL:1.00 };
+// 骨格パラメータ
+const P = { headW:0.95, headH:1.14, skull:1.12, face:0.30, jaw:0.34, cheek:1.04, nose:0.05, neckW:0.85, neckL:1.05 };
 const PRESETS = {
+  anime:    { headW:0.95, headH:1.14, skull:1.12, face:0.30, jaw:0.34, cheek:1.04, nose:0.05, neckW:0.85, neckL:1.05 },
   standard: { headW:1.00, headH:1.18, skull:1.00, face:0.35, jaw:0.38, cheek:1.00, nose:0.10, neckW:1.00, neckL:1.00 },
   bishonen: { headW:0.92, headH:1.22, skull:0.98, face:0.42, jaw:0.52, cheek:0.96, nose:0.12, neckW:0.85, neckL:1.15 },
   girl:     { headW:0.98, headH:1.12, skull:1.05, face:0.28, jaw:0.30, cheek:1.08, nose:0.06, neckW:0.82, neckL:1.05 },
@@ -136,8 +161,13 @@ const PRESETS = {
   child:    { headW:1.00, headH:1.04, skull:1.20, face:0.22, jaw:0.22, cheek:1.10, nose:0.04, neckW:0.80, neckL:0.85 }
 };
 
-let head = null, neck = null;
-function buildHead(){
+const headGroup = new THREE.Group();
+scene.add(headGroup);
+const headMat = new THREE.MeshStandardMaterial({map: texture, roughness: 0.62, metalness: 0.02, transparent: true});
+const earMat = new THREE.MeshStandardMaterial({color: 0xd9d4cc, roughness: 0.62, transparent: true});
+let head = null, ears = [];
+
+function buildHeadGeometry(){
   const geo = new THREE.SphereGeometry(1, 96, 72);
   const pos = geo.attributes.position;
   const v = new THREE.Vector3();
@@ -145,17 +175,14 @@ function buildHead(){
     v.fromBufferAttribute(pos, i);
     v.x *= P.headW;
     v.y *= P.headH;
-    // 頭蓋：上部を広げる
     if (v.y > 0.25){
       const t = Math.min(1, (v.y - 0.25) / (P.headH - 0.25));
       const s = 1 + (P.skull - 1) * t;
       v.x *= s; v.z *= s;
     }
-    // 頬の張り
     const cd = Math.exp(-(Math.pow((v.y - 0.02) / 0.28, 2)));
     v.x *= 1 + (P.cheek - 1) * cd;
     if (v.z > 0) v.z *= 1 + (P.cheek - 1) * 0.6 * cd;
-    // あご：顔の下部を絞る（face=絞り始めの高さ）
     const jawStart = -P.face;
     if (v.y < jawStart){
       const t = Math.min(1, (jawStart - v.y) / (P.headH + jawStart));
@@ -164,69 +191,100 @@ function buildHead(){
       v.z = v.z * (1 - P.jaw * 0.8 * t * t) + 0.10 * t;
     }
     if (v.z < 0) v.z *= 0.94;
-    // 眉の稜線（眉弓）：目の上に浅い帯状の隆起
     const bd = Math.exp(-(Math.pow((v.y - 0.24) / 0.07, 2))) * Math.max(0, 1 - Math.abs(v.x) / (0.62 * P.headW));
     if (v.z > 0) v.z += 0.022 * bd * Math.max(0, v.z);
-    // 頬骨：頬の外側上部に張り
     const kd = Math.exp(-(Math.pow((Math.abs(v.x) - 0.52 * P.headW) / 0.20, 2) + Math.pow((v.y - 0.02) / 0.16, 2)));
     if (v.z > 0) v.z += 0.028 * kd * Math.max(0, v.z);
-    // 側頭部：頭の側面をわずかに平らにして頭蓋の面を作る
     if (Math.abs(v.x) > 0.55 * P.headW && v.y > 0.15) v.x *= 0.985;
-    // あごの角（エラ）：下あごの後ろ側に角の張り
     const jd = Math.exp(-(Math.pow((Math.abs(v.x) - 0.46 * P.headW) / 0.17, 2) + Math.pow((v.y + P.face + 0.18) / 0.15, 2)));
     v.x *= 1 + 0.05 * jd;
-    // あご先：中央下に小さな突き出し
     const td = Math.exp(-(Math.pow(v.x / 0.20, 2) + Math.pow((v.y + P.headH * 0.94) / 0.14, 2)));
     if (v.z > 0) v.z += 0.03 * td * Math.max(0, v.z + 0.4);
-    // 鼻：鼻根から鼻先までの稜線つき
     const nd = Math.exp(-(Math.pow(v.x / 0.13, 2) + Math.pow((v.y + 0.08) / 0.20, 2)));
     if (v.z > 0) v.z += P.nose * nd * Math.max(0, v.z);
     const nd2 = Math.exp(-(Math.pow(v.x / 0.07, 2) + Math.pow((v.y - 0.10) / 0.30, 2)));
     if (v.z > 0) v.z += P.nose * 0.45 * nd2 * Math.max(0, v.z);
-    // 目のくぼみ
     const ed = Math.exp(-(Math.pow((Math.abs(v.x) - 0.34 * P.headW) / 0.16, 2) + Math.pow((v.y - 0.12) / 0.11, 2)));
     if (v.z > 0) v.z -= 0.018 * ed * Math.max(0, v.z);
     pos.setXYZ(i, v.x, v.y, v.z);
   }
   geo.computeVertexNormals();
-  const mesh = new THREE.Mesh(geo, headMat);
-  mesh.position.y = 0.25;
-  return mesh;
+  return geo;
 }
-function rebuild(){
-  const old = head;
-  head = buildHead();
-  scene.add(head);
-  if (old){ scene.remove(old); old.geometry.dispose(); }
-  buildEars();
-  if (neck){
-    neck.scale.set(P.neckW, P.neckL, P.neckW);
-    neck.position.y = 0.25 - P.headH - 0.02 + (1 - P.neckL) * 0.35 - 0.33;
+
+// 表面上の方向からUVを求める（顔パーツ配置用）
+function uvFor(geo, dir){
+  const pos = geo.attributes.position, uv = geo.attributes.uv;
+  const d = dir.clone().normalize();
+  let best = -2, bi = 0;
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++){
+    v.fromBufferAttribute(pos, i).normalize();
+    const s = v.dot(d);
+    if (s > best){ best = s; bi = i; }
   }
+  return { u: uv.getX(bi), v: uv.getY(bi) };
 }
+
+let facePartsOn = true;
+function drawBase(geo){
+  bctx.fillStyle = SKIN; bctx.fillRect(0, 0, TEX_W, TEX_H);
+  if (facePartsOn && geo){
+    const px = uv => ({ x: uv.u * TEX_W, y: (1 - uv.v) * TEX_H });
+    const ink = 'rgba(70,58,52,0.9)';
+    bctx.strokeStyle = ink; bctx.fillStyle = ink; bctx.lineCap = 'round';
+    for (const side of [-1, 1]){
+      const e = px(uvFor(geo, new THREE.Vector3(side * 0.42, 0.10, 1)));
+      bctx.lineWidth = 5;
+      bctx.beginPath(); bctx.ellipse(e.x, e.y, 40, 30, 0, 0, Math.PI * 2); bctx.stroke();
+      bctx.lineWidth = 9;
+      bctx.beginPath(); bctx.ellipse(e.x, e.y - 2, 42, 31, 0, Math.PI * 1.08, Math.PI * 1.92); bctx.stroke();
+      bctx.beginPath(); bctx.arc(e.x, e.y + 2, 11, 0, Math.PI * 2); bctx.fill();
+      const b = px(uvFor(geo, new THREE.Vector3(side * 0.44, 0.34, 1)));
+      bctx.lineWidth = 7;
+      bctx.beginPath(); bctx.ellipse(b.x, b.y, 46, 20, 0, Math.PI * 1.15, Math.PI * 1.85); bctx.stroke();
+    }
+    const n = px(uvFor(geo, new THREE.Vector3(0, -0.10, 1)));
+    bctx.lineWidth = 5;
+    bctx.beginPath(); bctx.moveTo(n.x, n.y - 26); bctx.lineTo(n.x + 4, n.y + 8); bctx.stroke();
+    const m = px(uvFor(geo, new THREE.Vector3(0, -0.46, 1)));
+    bctx.lineWidth = 6;
+    bctx.beginPath(); bctx.ellipse(m.x, m.y - 8, 26, 12, 0, Math.PI * 0.15, Math.PI * 0.85); bctx.stroke();
+  }
+  compose();
+}
+
 const neckMat = new THREE.MeshStandardMaterial({color: 0xcfccc5, roughness: 0.7});
-neck = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.42, 0.7, 48), neckMat);
+const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.42, 0.7, 48), neckMat);
 scene.add(neck);
-// 僧帽筋（首から肩への斜面）
 const trap = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 1.05, 0.55, 48), neckMat);
 trap.position.y = -1.30; trap.scale.z = 0.72; scene.add(trap);
-// 耳（骨格に追従して再配置する）
-const earMat = new THREE.MeshStandardMaterial({color: 0xd9d4cc, roughness: 0.62});
-let ears = [];
-function buildEars(){
-  for (const e of ears){ scene.remove(e); e.geometry.dispose(); }
-  ears = [];
-  for (const side of [-1, 1]){
-    const g = new THREE.SphereGeometry(0.16, 24, 18);
-    const m = new THREE.Mesh(g, earMat);
-    m.scale.set(0.38, 1.0, 0.62);
-    m.position.set(side * P.headW * 0.99, 0.22, 0.0);
-    m.rotation.z = side * -0.10;
-    scene.add(m); ears.push(m);
-  }
-}
 const base = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.95, 0.16, 48), new THREE.MeshStandardMaterial({color: 0x8f9296, roughness: 0.5, metalness: 0.25}));
 base.position.y = -1.72; scene.add(base);
+
+function buildEars(){
+  for (const e of ears){ headGroup.remove(e); e.geometry.dispose(); }
+  ears = [];
+  for (const side of [-1, 1]){
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 18), earMat);
+    m.scale.set(0.38, 1.0, 0.62);
+    m.position.set(side * P.headW * 0.99, -0.03, 0.0);
+    m.rotation.z = side * -0.10;
+    headGroup.add(m); ears.push(m);
+  }
+}
+function rebuild(){
+  const geo = buildHeadGeometry();
+  const old = head;
+  head = new THREE.Mesh(geo, headMat);
+  headGroup.add(head);
+  if (old){ headGroup.remove(old); old.geometry.dispose(); }
+  buildEars();
+  neck.scale.set(P.neckW, P.neckL, P.neckW);
+  neck.position.y = -P.headH - 0.35 + (1 - P.neckL) * 0.35;
+  drawBase(geo);
+}
+headGroup.position.y = 0.25;
 rebuild();
 
 // 骨格UI
@@ -240,18 +298,47 @@ document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => {
   Object.assign(P, PRESETS[b.dataset.preset]);
   syncSliders(); rebuild();
 });
-document.getElementById('skelBtn').onclick = e => {
-  const p = document.getElementById('skelPanel');
-  p.classList.toggle('open');
-  e.currentTarget.classList.toggle('active', p.classList.contains('open'));
-  resize();
-};
+function togglePanel(btnId, panelId){
+  const btn = document.getElementById(btnId), panel = document.getElementById(panelId);
+  btn.onclick = () => {
+    panel.classList.toggle('open');
+    btn.classList.toggle('active', panel.classList.contains('open'));
+    resize();
+  };
+}
+togglePanel('skelBtn', 'skelPanel');
+togglePanel('faceBtn', 'facePanel');
 
-// ---- ペイント ----
+// 顔と光UI
+document.getElementById('facePartsBtn').onclick = e => {
+  facePartsOn = !facePartsOn;
+  e.currentTarget.textContent = facePartsOn ? '顔パーツ表示：ON' : '顔パーツ表示：OFF';
+  e.currentTarget.classList.toggle('active', facePartsOn);
+  if (head) drawBase(head.geometry);
+};
+const D = Math.PI / 180;
+function applyFaceDir(){
+  headGroup.rotation.set(
+    +document.getElementById('f_pitch').value * D,
+    +document.getElementById('f_yaw').value * D,
+    +document.getElementById('f_roll').value * D
+  );
+}
+for (const id of ['f_pitch','f_yaw','f_roll']) document.getElementById(id).addEventListener('input', applyFaceDir);
+function applyLight(){
+  setLight(+document.getElementById('l_az').value, +document.getElementById('l_el').value, +document.getElementById('l_int').value);
+}
+for (const id of ['l_az','l_el','l_int']) document.getElementById(id).addEventListener('input', applyLight);
+document.getElementById('c_fov').addEventListener('input', e => { camera.fov = +e.target.value; camera.updateProjectionMatrix(); });
+document.getElementById('c_op').addEventListener('input', e => {
+  headMat.opacity = +e.target.value; earMat.opacity = +e.target.value;
+});
+
+// ペイント
 let color = '#222222', brush = 10, erasing = false;
 let painting = false, lastUV = null;
 const history = [];
-function snapshot(){ history.push(tctx.getImageData(0, 0, TEX_W, TEX_H)); if (history.length > 30) history.shift(); }
+function snapshot(){ history.push(pctx.getImageData(0, 0, TEX_W, TEX_H)); if (history.length > 30) history.shift(); }
 snapshot();
 
 const ray = new THREE.Raycaster();
@@ -266,39 +353,41 @@ function pickUV(e){
 }
 function drawAt(uv, from){
   const x = uv.x * TEX_W, y = (1 - uv.y) * TEX_H;
-  tctx.strokeStyle = erasing ? SKIN : color;
-  tctx.fillStyle = erasing ? SKIN : color;
-  tctx.lineWidth = brush; tctx.lineCap = 'round'; tctx.lineJoin = 'round';
+  pctx.strokeStyle = erasing ? 'rgba(0,0,0,1)' : color;
+  pctx.fillStyle = erasing ? 'rgba(0,0,0,1)' : color;
+  pctx.globalCompositeOperation = erasing ? 'destination-out' : 'source-over';
+  pctx.lineWidth = brush; pctx.lineCap = 'round'; pctx.lineJoin = 'round';
   if (from){
-    tctx.beginPath();
-    tctx.moveTo(from.x * TEX_W, (1 - from.y) * TEX_H);
-    tctx.lineTo(x, y); tctx.stroke();
+    pctx.beginPath();
+    pctx.moveTo(from.x * TEX_W, (1 - from.y) * TEX_H);
+    pctx.lineTo(x, y); pctx.stroke();
   } else {
-    tctx.beginPath(); tctx.arc(x, y, brush / 2, 0, Math.PI * 2); tctx.fill();
+    pctx.beginPath(); pctx.arc(x, y, brush / 2, 0, Math.PI * 2); pctx.fill();
   }
-  texture.needsUpdate = true;
+  pctx.globalCompositeOperation = 'source-over';
+  compose();
 }
-let drawFinger = false; // 「描く」ONの時だけ指でも描く（既定はクリスタ式：指＝回転、ペン＝描画）
-const el2 = renderer.domElement;
-el2.addEventListener('pointerdown', e => {
+let drawFinger = false;
+const el = renderer.domElement;
+el.addEventListener('pointerdown', e => {
   const canPaint = (e.pointerType === 'pen') || drawFinger;
   if (!canPaint) return;
   const uv = pickUV(e);
   if (uv){
     painting = true; lastUV = uv;
-    controls.enabled = false; // 描いている間は回転を止める
+    controls.enabled = false;
     drawAt(uv, null);
-    try { el2.setPointerCapture(e.pointerId); } catch(_){}
+    try { el.setPointerCapture(e.pointerId); } catch(_){}
   }
 });
-el2.addEventListener('pointermove', e => {
+el.addEventListener('pointermove', e => {
   if (!painting) return;
   const uv = pickUV(e);
   if (uv){ drawAt(uv, lastUV); lastUV = uv; }
 });
 function endPaint(){ if (painting){ painting = false; lastUV = null; controls.enabled = true; snapshot(); } }
-el2.addEventListener('pointerup', endPaint);
-el2.addEventListener('pointercancel', endPaint);
+el.addEventListener('pointerup', endPaint);
+el.addEventListener('pointercancel', endPaint);
 
 const drawToggle = document.getElementById('drawToggle');
 drawToggle.onclick = () => {
@@ -317,7 +406,6 @@ document.getElementById('spinBtn').onclick = e => {
   controls.autoRotate = !controls.autoRotate;
   e.currentTarget.classList.toggle('active', controls.autoRotate);
 };
-
 document.querySelectorAll('.swatch').forEach(b => b.onclick = () => {
   color = b.dataset.color; erasing = false;
   document.getElementById('eraserBtn').classList.remove('active');
@@ -326,13 +414,11 @@ document.querySelectorAll('.swatch').forEach(b => b.onclick = () => {
 document.getElementById('eraserBtn').onclick = e => { erasing = true; e.currentTarget.classList.add('active'); document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active')); };
 document.getElementById('sizeRange').oninput = e => brush = +e.target.value;
 document.getElementById('undoBtn').onclick = () => {
-  if (history.length > 1){ history.pop(); tctx.putImageData(history[history.length - 1], 0, 0); texture.needsUpdate = true; }
+  if (history.length > 1){ history.pop(); pctx.putImageData(history[history.length - 1], 0, 0); compose(); }
 };
-document.getElementById('clearBtn').onclick = () => { tctx.fillStyle = SKIN; tctx.fillRect(0, 0, TEX_W, TEX_H); texture.needsUpdate = true; snapshot(); };
-
+document.getElementById('clearBtn').onclick = () => { pctx.clearRect(0, 0, TEX_W, TEX_H); compose(); snapshot(); };
 
 function download(url, name){ const a = document.createElement('a'); a.href = url; a.download = name; a.click(); }
-document.getElementById('saveView').onclick = () => { renderer.render(scene, camera); download(renderer.domElement.toDataURL('image/png'), 'head-view.png'); };
 document.getElementById('pinView').onclick = () => {
   renderer.render(scene, camera);
   const url = renderer.domElement.toDataURL('image/png');
@@ -352,6 +438,7 @@ document.getElementById('pinView').onclick = () => {
   document.getElementById('refItems').appendChild(wrap);
   resize();
 };
+document.getElementById('saveView').onclick = () => { renderer.render(scene, camera); download(renderer.domElement.toDataURL('image/png'), 'head-view.png'); };
 document.getElementById('saveTex').onclick = () => download(texCanvas.toDataURL('image/png'), 'head-texture.png');
 
 function resize(){
