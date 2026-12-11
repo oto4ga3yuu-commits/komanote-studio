@@ -1,4 +1,4 @@
-const CACHE='komanote-v25-transform';
+const CACHE='komanote-v26-workspace';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./register.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('komanote-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
