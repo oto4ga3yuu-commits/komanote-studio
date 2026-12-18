@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-<link rel="manifest" href="manifest.webmanifest"><title>コマノート STUDIO | 漫画制作スタジオ</title><script>const STUDIO_VERSION = "379.0"; document.title = `コマノート STUDIO ${STUDIO_VERSION} | 漫画制作スタジオ`;</script>
+<link rel="manifest" href="manifest.webmanifest"><title>コマノート STUDIO | 漫画制作スタジオ</title><script>const STUDIO_VERSION = "380.0"; document.title = `コマノート STUDIO ${STUDIO_VERSION} | 漫画制作スタジオ`;</script>
 <style>
 :root{color-scheme:dark;--bg:#171a20;--panel:#22262e;--line:#383e49;--muted:#b2b9c6;--accent:#d9fa82;--ink:#111611;--white:#f7f8fa}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--white);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}body{overscroll-behavior-y:none}button,input,select,textarea{font:inherit}button{border:1px solid var(--line);background:#2a303a;color:var(--white);border-radius:10px;min-height:44px;padding:9px 12px;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.98)}button:disabled{opacity:.37;cursor:default}button.primary{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:750}button.active{border-color:var(--accent);color:var(--accent);background:#343e2c}button.danger{color:#ffb2a8}button.icon{min-width:44px;padding:8px;font-size:20px}input,select,textarea{width:100%;min-width:0;background:#15191f;border:1px solid #444b57;color:var(--white);border-radius:8px;padding:10px;font-size:16px}input[type=range]{padding:0;accent-color:var(--accent);height:36px}input[type=color]{height:44px;padding:4px}textarea{resize:vertical;min-height:90px}label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}h1,h2,h3,p{margin:0}h2{font-size:15px}small{color:var(--muted)}.top{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:#171a20f5;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1}.logo{display:grid;place-items:center;background:var(--accent);color:var(--ink);width:32px;height:32px;border-radius:8px;font-weight:900;font-size:18px;flex-shrink:0}.brand h1{font-size:15px;letter-spacing:.05em;white-space:nowrap}.brand small{font-size:10px;display:block;white-space:nowrap}.top .actions{display:flex;gap:5px}.workspace{max-width:1440px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;min-height:calc(100dvh - 70px)}.main{min-width:0;padding:14px 16px 16px}.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.stage-head .meta{color:var(--muted);font-size:12px}.stage{background:repeating-conic-gradient(#1b1f27 0% 25%,#20252e 0% 50%) 50% / 24px 24px;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;justify-content:center;align-items:center;min-height:240px}.paper{width:min(100%,calc((100dvh - 220px)*.7072),630px);min-width:0;box-shadow:0 10px 30px #0008;background:#fff;line-height:0}canvas{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}.preview canvas{touch-action:pan-y}.toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}.toolbar button{flex:1;white-space:nowrap;font-size:12px}.pages{margin-top:14px}.pages-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.page-list{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 7px}.page-thumb{flex:0 0 63px;padding:4px;min-height:78px;scroll-snap-align:start;display:grid;gap:3px;place-items:center}.page-thumb canvas{width:38px;touch-action:auto;pointer-events:none}.page-thumb span{font-size:10px}.sidebar{border-left:1px solid var(--line);background:#1d2128;padding:14px;min-width:0}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:14px}.tabs button{padding:8px 2px;font-size:12px}.section{display:grid;gap:12px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.hint{font-size:12px;color:var(--muted);line-height:1.6}.field{min-width:0}.row{display:flex;align-items:center;gap:8px}.row>*{min-width:0;flex:1}.row .fixed{flex:0 0 auto}.layout-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.layout-grid button{display:grid;place-items:center;gap:6px;padding:8px 3px;font-size:11px}.mini{width:40px;height:56px;background:#eee;position:relative;display:block;border-radius:2px}.mini i{position:absolute;border:1px solid #252830;background:#b9c0c8}.active .mini i{background:#d9fa82}.notice{padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#292f38;color:var(--muted);font-size:12px}.bubble-types{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.bubble-types button{font-size:12px;padding:8px 3px}.separator{height:1px;background:var(--line)}.status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;background:var(--accent);border-radius:100%}.toast{position:fixed;z-index:30;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#eef1e9;color:#161a17;border-radius:10px;padding:12px 16px;box-shadow:0 6px 25px #0008;max-width:90vw;text-align:center;display:none}.toast.show{display:block}.modal{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.dialog{background:#22262e;border:1px solid var(--line);border-radius:16px;width:min(100%,420px);padding:18px;display:grid;gap:12px;max-height:85dvh;overflow:auto}.dialog h2{font-size:18px}.dialog p{color:var(--muted);font-size:13px}.hidden{display:none!important}.file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.busy{cursor:progress}.bubble-list{display:flex;gap:6px;overflow:auto}.bubble-list button{flex:0 0 auto;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.preview .sidebar,.preview .pages,.preview .toolbar{display:none}.preview .workspace{grid-template-columns:1fr}.preview .paper{width:min(100%,calc((100dvh - 125px)*.7072),850px)}.preview .stage{background:transparent;border:0;padding:4px}.preview .main{padding:8px}.preview .stage-head{margin-bottom:5px}.loading{padding:15px;color:var(--muted)}
 @media(max-width:760px){.workspace{display:block;min-height:0}.main{padding:9px 10px 8px}.stage{padding:8px;min-height:0}.paper{width:min(100%,calc((100dvh - 230px)*.7072),410px);min-width:min(100%,220px)}.top{padding-left:10px;padding-right:10px}.top .actions button{padding:7px 9px;min-height:42px}.top .actions .icon{min-width:38px}.brand h1{font-size:14px}.brand small{font-size:9px}.sidebar{border-left:0;border-top:1px solid var(--line);padding:10px 12px calc(24px + env(safe-area-inset-bottom))}.tabs{position:sticky;top:57px;z-index:5;background:#1d2128;padding:3px 0 8px;margin-bottom:7px}.pages{margin-top:8px}.page-thumb{flex-basis:52px;min-height:62px}.page-thumb canvas{width:29px}.toolbar{margin-top:7px}.toolbar button{padding:6px 4px;min-height:44px}.stage-head{margin-bottom:6px}.layout-grid{grid-template-columns:repeat(4,1fr)}.preview .paper{width:min(100%,calc((100dvh - 130px)*.7072),850px)}}
@@ -10455,6 +10455,260 @@ $('menu').onclick=()=>saveCenter7();
  const drawPage=draw;
  draw=function(){sync();return drawPage.apply(this,arguments);};
  sync();
+})();
+</script>
+<!-- 380.0: select completed manuscript pages without renumbering -->
+<style>
+.finishScope380{margin:6px 0;padding:7px 9px;border:1px solid #547062;border-radius:7px}
+.finishScope380 select{display:block;width:100%;min-height:44px}
+.finishScopeInfo380{margin:5px 0 8px;overflow-wrap:anywhere;font-size:13px}
+.finishScopeInfo380[data-empty="1"]{color:#ffe0a4}
+#largeRun60[hidden],#largeCompleteRun380[hidden]{display:none!important}
+</style>
+<script>
+(()=>{
+ 'use strict';
+ const host=$('dialog'),api=window.progress69,mode='complete380',label='完成ページのみ';
+ if(!host||!api)return;
+ const pad=i=>String(i+1).padStart(3,'0');
+ const indices=()=>state.pages.flatMap((p,i)=>api.status(p)===5?[i]:[]);
+ const text=(el,s)=>{if(el.textContent!==s)el.textContent=s;};
+ function spans(ids){
+   const groups=[];
+   for(const i of ids){
+     const last=groups.at(-1);
+     if(last&&i===last[1]+1)last[1]=i;else groups.push([i,i]);
+   }
+   return groups.map(([a,b])=>a===b?String(a+1):(a+1)+'〜'+(b+1)).join('、');
+ }
+ function summary(el,ids,on){
+   const empty=ids.length===0;
+   el.dataset.empty=on&&empty?'1':'0';
+   text(el,empty?'完成 0／全 '+state.pages.length+'ページ。'+(on?'完成ページがないため書き出せません。':''):
+     '完成 '+ids.length+'／全 '+state.pages.length+'ページ'+(on?'。出力対象：元の '+spans(ids)+' ページ。':'。'));
+ }
+ function picker(id,anchor){
+   const box=document.createElement('div'),caption=document.createElement('label'),select=document.createElement('select'),info=document.createElement('p');
+   box.className='finishScope380';caption.textContent='作品の書き出し対象';caption.htmlFor=id;select.id=id;
+   select.add(new Option('全ページ','all'));select.add(new Option(label,mode));
+   info.id=id+'Info';info.className='finishScopeInfo380';info.setAttribute('role','status');select.setAttribute('aria-describedby',info.id);
+   caption.append(select);box.append(caption,info);anchor.before(box);return {select,info};
+ }
+ function outputName(ids){const [first,last]=[ids[0],ids.at(-1)];return filename()+'_complete_P'+pad(first)+(first===last?'':'-P'+pad(last))+'_'+ids.length+'p';}
+ function capture(){
+   if(busy||bootPending41||exportJob40||$('preflightGate30'))return null;
+   finishStroke();
+   const ids=indices();
+   if(!ids.length)return null;
+   return {work:state,ids,pages:ids.map(i=>state.pages[i]),rev:revision,epoch:saveEpoch7,name:filename(),output:outputName(ids)};
+ }
+ function still(plan){
+   const ids=indices();
+   return plan.work===state&&plan.rev===revision&&plan.epoch===saveEpoch7&&ids.length===plan.ids.length&&
+     ids.every((i,j)=>i===plan.ids[j]&&state.pages[i]===plan.pages[j]);
+ }
+ function button(s,fn){const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=fn;return b;}
+ function disable(){const nodes=Array.from(host.querySelectorAll('button,input,select,textarea')),old=nodes.map(n=>n.disabled);nodes.forEach(n=>n.disabled=true);return ()=>nodes.forEach((n,i)=>n.disabled=old[i]);}
+ function gate(plan,print,digital,include,fn){
+   return confirmExport30({pages:plan.pages,indices:plan.ids,name:state.name,
+     dpi:digital?null:print.dpi,bleed:print.bleed,digital,include},fn);
+ }
+ // The EPUB package keeps its original spine IDs. Only actual resource paths
+ // and visible page labels are replaced together (no sequential renumbering).
+ async function epub(pages,width,ids){
+   const build=makeZip;
+   const paths=(t)=>t.replace(/\b(href|src)="p(\d+)\.(jpg|xhtml)"/g,(all,key,pos,ext)=>
+     ids[+pos-1]===undefined?all:key+'="p'+pad(ids[+pos-1])+'.'+ext+'"');
+   const patch=async function(entries){
+     if(entries[0]?.name!=='mimetype'||!entries.some(e=>e.name==='EPUB/package.opf'))return build.apply(this,arguments);
+     const changed=[];
+     for(const e of entries){
+       const m=/^EPUB\/p(\d+)\.(jpg|xhtml)$/.exec(e.name),i=m?ids[+m[1]-1]:undefined;
+       const name=i===undefined?e.name:'EPUB/p'+pad(i)+'.'+m[2];
+       let blob=e.blob;
+       if(/\.(xhtml|opf)$/.test(name)){
+         let s=paths(await blob.text());
+         if(i!==undefined)s=s.replace(/(<title>|alt=")ページ \d+(?=<\/title>|")/g,'$1ページ '+(i+1));
+         if(name==='EPUB/nav.xhtml')s=s.replace(/>ページ (\d+)<\/a>/g,(all,k)=>ids[+k-1]===undefined?all:'>ページ '+(ids[+k-1]+1)+'</a>');
+         blob=new Blob([s],{type:blob.type});
+       }
+       changed.push({name,blob});
+     }
+     return build.call(this,changed);
+   };
+   makeZip=patch;
+   try{return await makeEPUB(pages,width);}finally{if(makeZip===patch)makeZip=build;}
+ }
+ async function standard(plan,co,refresh){
+   const status=$('exProgress'),format=$('exFormat').value,w=$('exWidth').value,printing=w==='print19';
+   if(!['png','jpg','pdf','epub'].includes(format)||(!printing&&(!validWidth201(+w)||(format==='epub'&&+w>2400)))||
+      (printing&&format==='epub')){text(status,'形式・解像度を確認してください。');return;}
+   const print={...getPrint19(),bleed:getBleed21()},include=printing&&$('bleedOut21')?.value==='full',marks=printing&&!!$('pdfMarks30')?.checked;
+   return gate(plan,print,!printing,include,async()=>{
+     if(busy||!co.isConnected)return;
+     if(!still(plan)){text(status,'完成ページまたは原稿が変わりました。対象を確認して再実行してください。');window.__studioBoot81.timeout(refresh,0);return;}
+     const restore=disable();busy=true;
+     const show=(i)=>text(status,i+'/'+plan.ids.length+' ページ生成中');
+     try{
+       const pages=plan.pages.map(copy);let blob,ext=format;
+       if(format==='epub'){blob=await epub(pages,+w,plan.ids);}
+       else if(format==='pdf'){
+         if(printing){
+           const s=printSpec21(print.paper,print.dpi,print.bleed,include);
+           s.marks=marks;s.pdfColor37=readColor37();blob=await makePDF21(pages,s,show);
+         }else blob=await makePDF(pages,+w);
+       }else{
+         const entries=[];let bytes=0;
+         const s=printing?printSpec21(print.paper,print.dpi,print.bleed,include):null;
+         if(s){s.marks=marks&&format==='png';s.options201=normalOptions201(format);}
+         for(let i=0;i<pages.length;i++){
+           await yieldExport40();show(i+1);
+           const image=printing?await imagePrint21(pages[i],s,format):await pageBlob(pages[i],+w,format);
+           bytes+=image.size;if(bytes>512*1048576)throw Error('画像合計が512MiBを超えました。一括または分冊出力をご利用ください。');
+           entries.push({name:plan.name+'_'+pad(plan.ids[i])+'.'+format,blob:image});
+         }
+         blob=await makeZip(entries);ext='zip';
+       }
+       await yieldExport40();
+       if(!still(plan))throw Error('完成ページまたは原稿が変わりました。再実行してください。');
+       download(blob,plan.output+'.'+ext);closeModal();notify('完成 '+plan.ids.length+'ページを書き出しました');
+     }catch(e){text(status,e.name==='AbortError'?'書き出しを中止しました。':'出力中止：'+e.message);}
+     finally{busy=false;restore();window.__studioBoot81.timeout(refresh,0);}
+   });
+ }
+ function batch(plan,scope,refresh){
+   const root=$('batchResult32'),format=$('batchFormat32').value;
+   const opt={format,print:{...getPrint19(),bleed:getBleed21()},include:$('batchBleed32').value==='full',marks:$('batchMarks32').checked,
+     name:plan.name,pdfColor37:readColor37(),tysh38:readTysh38(),annotations125:readAnnotations125(),structure121:readStructure121(),...batchOptions201()};
+   if(opt.width201===-1){text(root,'横幅は1〜5000の整数で指定してください。');return;}
+   const digital=!!opt.width201,rules={...opt.print,bleed:digital?0:opt.print.bleed};
+   return gate(plan,rules,digital,digital?false:opt.include,async()=>{
+     if(busy||!scope.isConnected||scope.value!==mode)return;
+     if(!still(plan)){text(root,'完成ページまたは原稿が変わりました。対象を確認して再実行してください。');window.__studioBoot81.timeout(refresh,0);return;}
+     const restore=disable();busy=true;
+     const bar=document.createElement('progress'),result=document.createElement('strong'),log=document.createElement('p');
+     bar.max=plan.ids.length;bar.value=0;bar.style.width='100%';bar.setAttribute('aria-label','完成ページ書き出し進捗');
+     log.style.whiteSpace='pre-wrap';root.replaceChildren(result,bar,log);
+     try{
+       const r=await window.komanote32.batch32(plan.pages.map(copy),plan.ids,opt,x=>{
+         bar.value=x.done;text(result,x.status==='packing'?'ZIPを作成中…':x.done+'/'+x.total+'ページ・原稿 '+x.page+'ページ');
+         text(log,x.rows.map(row=>row.page+'ページ：'+(row.status==='ok'?'成功':'失敗')+' '+row.detail).join('\n'));
+       });
+       await yieldExport40();
+       if(!still(plan))throw Error('完成ページまたは原稿が変わりました。再実行してください。');
+       const ok=r.rows.filter(x=>x.status==='ok').length;
+       text(result,(r.blob?(r.errors.length?'一部成功':'書き出し完了'):'書き出し中止')+'：'+ok+'/'+plan.ids.length+'ページ'+(r.packError?' · '+r.packError:''));
+       if(r.blob){
+         const name=plan.output+(format==='pdf'?'.pdf':'.zip');
+         download(r.blob,name);root.append(button('もう一度保存',()=>download(r.blob,name)));
+       }
+       window.lastBatch32={format,indices:plan.ids.map(i=>i+1),rows:r.rows,errors:r.errors,bytes:r.blob?.size??0};
+     }catch(e){text(result,e.name==='AbortError'?'書き出しを中止しました。':'出力中止：'+e.message);}
+     finally{busy=false;restore();window.__studioBoot81.timeout(refresh,0);}
+   });
+ }
+ async function large(plan,scope,refresh){
+   const status=$('largeStatus60'),stop=$('largeStop60'),bar=$('largeBar60'),sinkMode=$('largeSink60').value;
+   const opt={indices:plan.ids,format:$('largeFormat60').value,chunk:+$('largeChunk60').value,
+     print:{...getPrint19(),paper:$('largePaper66').value,bleed:getBleed21()},name:plan.name+'_complete',
+     include:$('largeBleed60').value==='full',marks:$('largeFormat60').value!=='png'&&$('largeMarks60').checked,
+     pngMarks:$('largeFormat60').value!=='pdf'&&$('largePNGMarks66').checked};
+   if((opt.marks||opt.pngMarks)&&opt.print.bleed)opt.include=true;
+   const restore=disable();let dir=null;
+   try{
+     if(sinkMode==='folder'){
+       if(typeof window.showDirectoryPicker!=='function')throw Error('このブラウザはフォルダー保存に対応していません。');
+       dir=await window.showDirectoryPicker({mode:'readwrite'});
+     }
+     if(!scope.isConnected||!still(plan))throw Error('完成ページまたは原稿が変わりました。再実行してください。');
+     const sink=async(blob,name)=>{
+       if(!dir){download(blob,name);return;}
+       const handle=await dir.getFileHandle(name,{create:true}),file=await handle.createWritable();
+       try{await file.write(blob);await file.close();}catch(e){await file.abort().catch(()=>{});throw e;}
+     };
+     bar.max=plan.ids.length;bar.value=0;stop.disabled=false;
+     const r=await window.large60.run(opt,sink,x=>{bar.value=x.done;text(status,x.done+'/'+x.total+' 完成ページ・'+x.stage);});
+     window.lastLarge60=r;
+     text(status,(r.status==='complete'?'完成ページの分冊確定':r.status==='cancelled'?'中止':'失敗')+'：'+r.completed+'/'+r.total+'ページ、'+r.files.length+'ファイル'+(r.error?' · '+r.error:''));
+   }catch(e){text(status,e.name==='AbortError'?'書き出しを中止しました。':String(e.message||e));}
+   finally{restore();bar.max=scope.value===mode?Math.max(1,indices().length):state.pages.length;stop.disabled=true;refresh();}
+ }
+ const setups=new WeakMap();
+ const ex=doExport;
+ doExport=function(all){
+   const scope=$('exScope380');
+   if(!all||scope?.value!==mode)return ex.apply(this,arguments);
+   const refresh=setups.get(scope),plan=capture();
+   if(!plan){refresh?.();return;}
+   return standard(plan,scope,refresh);
+ };
+ function mount(){
+   const scope=$('batchScope40'),run=$('batchRun32');
+   if(scope&&run&&typeof run.onclick==='function'&&!setups.has(scope)){
+     const original=run.onclick,info=document.createElement('p'),start=$('batchStart32'),end=$('batchEnd32'),oldHint=$('batchChecked40');
+     info.id='batchScopeInfo380';info.className='finishScopeInfo380';info.setAttribute('role','status');scope.setAttribute('aria-describedby',info.id);
+     scope.add(new Option(label,mode));oldHint.after(info);
+     function update(){
+       if(!scope.isConnected)return;
+       const ids=indices(),on=scope.value===mode;
+       summary(info,ids,on);if(busy||exportJob40||$('preflightGate30'))return;
+       start.disabled=end.disabled=scope.value!=='range';
+       oldHint.hidden=on;
+       run.disabled=on&&!ids.length;
+     }
+     setups.set(scope,update);
+     run.onclick=function(){
+       if(scope.value!==mode)return original.apply(this,arguments);
+       const plan=capture();if(!plan){update();return;}
+       return batch(plan,scope,update);
+     };
+     for(const id of ['batchAll32','batchCurrent32'])$(id)?.addEventListener('click',update);
+     scope.addEventListener('change',update);update();
+   }
+   const all=$('exAll'),format=$('exFormat');
+   if(all&&format&&!$('exScope380')){
+     const {select,info}=picker('exScope380',all.parentElement),plain=all.parentElement.nextElementSibling;
+     function update(){
+       if(!select.isConnected)return;
+       const ids=indices(),on=select.value===mode,psd=format.value==='psd';
+       summary(info,ids,on);if(busy||exportJob40||$('preflightGate30'))return;
+       all.disabled=psd||(on&&!ids.length);
+       text(all,(on?label:'全ページ')+' '+(['pdf','epub'].includes(format.value)?format.value.toUpperCase():'ZIP'));
+       if(plain?.classList.contains('hint')&&on)text(plain,psd?'複数のPSDは「一括書き出し」で指定できます。':'原稿のページ番号を維持します。');
+       else if(plain?.classList.contains('hint')&&plain.textContent==='原稿のページ番号を維持します。')text(plain,'全ページをまとめて書き出します。');
+     }
+     setups.set(select,update);select.addEventListener('change',update);
+     for(const e of [format,$('exWidth')])e?.addEventListener('change',update);
+     update();
+   }
+   const originalLarge=$('largeRun60');
+   if(originalLarge&&typeof originalLarge.onclick==='function'&&!$('largeScope380')){
+     const {select,info}=picker('largeScope380',originalLarge),go=button('完成ページのみ出力開始',()=>{
+       const plan=capture();if(!plan){update();return;}void large(plan,select,update);
+     });
+     go.id='largeCompleteRun380';go.className='primary';originalLarge.after(go);
+     function update(){
+       if(!select.isConnected)return;
+       const ids=indices(),on=select.value===mode;
+       summary(info,ids,on);if(busy||exportJob40)return;
+       go.hidden=!on;go.disabled=on&&!ids.length;
+       originalLarge.hidden=on;originalLarge.disabled=on;
+     }
+     setups.set(select,update);select.addEventListener('change',update);update();
+   }
+   const pack=$('packageRoot89'),scroll=$('scrollExport5'),outside=pack?.querySelector('h2')||scroll;
+   if(outside&&!$('finishedAlternate380')){
+     const b=button('完成ページのみ：一括書き出しへ',()=>{
+       if(busy||exportJob40)return;
+       window.komanote32.batchDialog32(false);mount();
+       const pick=$('batchScope40');
+       if(pick){pick.value=mode;pick.dispatchEvent(new Event('change',{bubbles:true}));pick.focus({preventScroll:true});}
+     });
+     b.id='finishedAlternate380';outside.after(b);
+   }
+ }
+ const Observer=window.__studioBoot81?.MutationObserver||MutationObserver;
+ new Observer(mount).observe(host,{childList:true,subtree:true});mount();
 })();
 </script>
 </body></html>
