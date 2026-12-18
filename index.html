@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-<link rel="manifest" href="manifest.webmanifest"><title>コマノート STUDIO | 漫画制作スタジオ</title><script>const STUDIO_VERSION = "354.0"; document.title = `コマノート STUDIO ${STUDIO_VERSION} | 漫画制作スタジオ`;</script>
+<link rel="manifest" href="manifest.webmanifest"><title>コマノート STUDIO | 漫画制作スタジオ</title><script>const STUDIO_VERSION = "355.0"; document.title = `コマノート STUDIO ${STUDIO_VERSION} | 漫画制作スタジオ`;</script>
 <style>
 :root{color-scheme:dark;--bg:#171a20;--panel:#22262e;--line:#383e49;--muted:#b2b9c6;--accent:#d9fa82;--ink:#111611;--white:#f7f8fa}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--white);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}body{overscroll-behavior-y:none}button,input,select,textarea{font:inherit}button{border:1px solid var(--line);background:#2a303a;color:var(--white);border-radius:10px;min-height:44px;padding:9px 12px;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.98)}button:disabled{opacity:.37;cursor:default}button.primary{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:750}button.active{border-color:var(--accent);color:var(--accent);background:#343e2c}button.danger{color:#ffb2a8}button.icon{min-width:44px;padding:8px;font-size:20px}input,select,textarea{width:100%;min-width:0;background:#15191f;border:1px solid #444b57;color:var(--white);border-radius:8px;padding:10px;font-size:16px}input[type=range]{padding:0;accent-color:var(--accent);height:36px}input[type=color]{height:44px;padding:4px}textarea{resize:vertical;min-height:90px}label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}h1,h2,h3,p{margin:0}h2{font-size:15px}small{color:var(--muted)}.top{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:#171a20f5;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1}.logo{display:grid;place-items:center;background:var(--accent);color:var(--ink);width:32px;height:32px;border-radius:8px;font-weight:900;font-size:18px;flex-shrink:0}.brand h1{font-size:15px;letter-spacing:.05em;white-space:nowrap}.brand small{font-size:10px;display:block;white-space:nowrap}.top .actions{display:flex;gap:5px}.workspace{max-width:1440px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;min-height:calc(100dvh - 70px)}.main{min-width:0;padding:14px 16px 16px}.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.stage-head .meta{color:var(--muted);font-size:12px}.stage{background:repeating-conic-gradient(#1b1f27 0% 25%,#20252e 0% 50%) 50% / 24px 24px;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;justify-content:center;align-items:center;min-height:240px}.paper{width:min(100%,calc((100dvh - 220px)*.7072),630px);min-width:0;box-shadow:0 10px 30px #0008;background:#fff;line-height:0}canvas{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}.preview canvas{touch-action:pan-y}.toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}.toolbar button{flex:1;white-space:nowrap;font-size:12px}.pages{margin-top:14px}.pages-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.page-list{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 7px}.page-thumb{flex:0 0 63px;padding:4px;min-height:78px;scroll-snap-align:start;display:grid;gap:3px;place-items:center}.page-thumb canvas{width:38px;touch-action:auto;pointer-events:none}.page-thumb span{font-size:10px}.sidebar{border-left:1px solid var(--line);background:#1d2128;padding:14px;min-width:0}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:14px}.tabs button{padding:8px 2px;font-size:12px}.section{display:grid;gap:12px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.hint{font-size:12px;color:var(--muted);line-height:1.6}.field{min-width:0}.row{display:flex;align-items:center;gap:8px}.row>*{min-width:0;flex:1}.row .fixed{flex:0 0 auto}.layout-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.layout-grid button{display:grid;place-items:center;gap:6px;padding:8px 3px;font-size:11px}.mini{width:40px;height:56px;background:#eee;position:relative;display:block;border-radius:2px}.mini i{position:absolute;border:1px solid #252830;background:#b9c0c8}.active .mini i{background:#d9fa82}.notice{padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#292f38;color:var(--muted);font-size:12px}.bubble-types{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.bubble-types button{font-size:12px;padding:8px 3px}.separator{height:1px;background:var(--line)}.status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;background:var(--accent);border-radius:100%}.toast{position:fixed;z-index:30;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#eef1e9;color:#161a17;border-radius:10px;padding:12px 16px;box-shadow:0 6px 25px #0008;max-width:90vw;text-align:center;display:none}.toast.show{display:block}.modal{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.dialog{background:#22262e;border:1px solid var(--line);border-radius:16px;width:min(100%,420px);padding:18px;display:grid;gap:12px;max-height:85dvh;overflow:auto}.dialog h2{font-size:18px}.dialog p{color:var(--muted);font-size:13px}.hidden{display:none!important}.file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.busy{cursor:progress}.bubble-list{display:flex;gap:6px;overflow:auto}.bubble-list button{flex:0 0 auto;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.preview .sidebar,.preview .pages,.preview .toolbar{display:none}.preview .workspace{grid-template-columns:1fr}.preview .paper{width:min(100%,calc((100dvh - 125px)*.7072),850px)}.preview .stage{background:transparent;border:0;padding:4px}.preview .main{padding:8px}.preview .stage-head{margin-bottom:5px}.loading{padding:15px;color:var(--muted)}
 @media(max-width:760px){.workspace{display:block;min-height:0}.main{padding:9px 10px 8px}.stage{padding:8px;min-height:0}.paper{width:min(100%,calc((100dvh - 230px)*.7072),410px);min-width:min(100%,220px)}.top{padding-left:10px;padding-right:10px}.top .actions button{padding:7px 9px;min-height:42px}.top .actions .icon{min-width:38px}.brand h1{font-size:14px}.brand small{font-size:9px}.sidebar{border-left:0;border-top:1px solid var(--line);padding:10px 12px calc(24px + env(safe-area-inset-bottom))}.tabs{position:sticky;top:57px;z-index:5;background:#1d2128;padding:3px 0 8px;margin-bottom:7px}.pages{margin-top:8px}.page-thumb{flex-basis:52px;min-height:62px}.page-thumb canvas{width:29px}.toolbar{margin-top:7px}.toolbar button{padding:6px 4px;min-height:44px}.stage-head{margin-bottom:6px}.layout-grid{grid-template-columns:repeat(4,1fr)}.preview .paper{width:min(100%,calc((100dvh - 130px)*.7072),850px)}}
@@ -7448,6 +7448,103 @@ $('menu').onclick=()=>saveCenter7();
     updateCount();status.textContent+=' ／ コマ枠 '+added+'件追加・'+skipped+'件同名スキップ'+(failed?'（端末保存不可：セッション内のみ）':'')+(!has?'（旧形式：コマ枠は保持）':'');
    }catch(e){if(box.isConnected)status.textContent='読み込み失敗：'+e.message;}finally{lock(false);}
   };
+  return result;
+ };
+})();
+</script>
+<script id="layout-templates-355">
+(()=>{
+ 'use strict';
+ const key='komanote.layoutTemplates355';
+ const num=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
+ const nameOK=n=>typeof n==='string'&&n.length>0&&n.length<=60&&n.trim()===n;
+ function normalize(s){
+  if(!s||typeof s!=='object'||!Object.hasOwn(templates,s.layout)||!num(s.margin,0,90)||!num(s.gutter,0,50)||
+   ![s.gutterX,s.gutterY].every(v=>v===null||num(v,0,50))||!Array.isArray(s.polys)||s.polys.length<1||s.polys.length>20||
+   !Array.isArray(s.shapes)||s.shapes.length!==s.polys.length||typeof s.free!=='boolean')throw Error('コマ割りの形式が不正です。');
+  const polys=s.polys.map(poly=>{
+   if(!Array.isArray(poly)||poly.length<3||poly.length>50||poly.some(q=>!Array.isArray(q)||q.length!==2||!q.every(v=>num(v,-.000001,1.000001)))||area(poly)<.001)throw Error('コマの座標が不正です。');
+   // Existing clipping and hit-testing require clockwise convex polygons in page coordinates.
+   for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];if(poly.some(c=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])<-1e-7))throw Error('コマの形が不正です。');}
+   return copy(poly);
+  });
+  if(!s.free&&JSON.stringify(polys)!==JSON.stringify(basePolys({layout:s.layout})))throw Error('標準コマ割りが不正です。');
+  const shapes=s.shapes.map(a=>{
+   if(!a||!['rect','circle'].includes(a.shape)||typeof a.inset!=='boolean'||!Number.isInteger(a.radius)||!num(a.radius,0,120)||!Array.isArray(a.bleed)||a.bleed.length!==4||a.bleed.some(v=>typeof v!=='boolean'))throw Error('コマの形状設定が不正です。');
+   return {shape:a.shape,inset:a.inset,radius:a.radius,bleed:a.bleed.slice()};
+  });
+  return {layout:s.layout,free:s.free,margin:s.margin,gutter:s.gutter,gutterX:s.gutterX,gutterY:s.gutterY,polys,shapes};
+ }
+ function capture(p){return normalize({layout:p.layout,free:!!p.polys,margin:p.margin,gutter:p.gutter,gutterX:p.gutterX18??null,gutterY:p.gutterY18??null,polys:basePolys(p),shapes:p.panels.map(a=>({shape:panelShape296(a),inset:a.inset299===true,radius:a.radius297??0,bleed:a.bleed180??[false,false,false,false]}))});}
+ let items=[],storageOK=true;
+ try{const d=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(d))for(const x of d){if(items.length>=100)break;try{if(nameOK(x.name)&&!items.some(y=>y.name===x.name))items.push({name:x.name,layout:normalize(x.layout)});}catch{}}}catch{storageOK=false;}
+ function persist(next){items=next;try{localStorage.setItem(key,JSON.stringify(next));storageOK=true;return '端末に保存しました。';}catch{storageOK=false;return '端末保存不可：このセッション内のみ。';}}
+ function isBlankForReduction(p){
+  // Do not drop anything potentially linked to a panel index.
+  const allowed=new Set(['id','layout','script','margin','gutter','border','bg','mono','panels','bubbles','ink','layers','ink8','gutterX18','gutterY18','polys','blankStart149','progress69','pageName217','pageMemo217','cover','folders22']);
+  if(p.script?.trim()||p.bubbles?.length||p.ink?.length||Object.keys(p.layers||{}).some(k=>p.layers[k]?.locked)||p.folders22?.length||Object.keys(p).some(k=>!allowed.has(k)))return false;
+  // Rendering can initialize the three default layers even on a blank page.
+  if(p.ink8){
+   const defaults=inkSettings8({});
+   if(Object.keys(p.ink8).some(k=>!Object.hasOwn(defaults,k)||JSON.stringify(p.ink8[k])!==JSON.stringify(defaults[k])))return false;
+  }
+  const d=newPanel(),geometry=new Set(['shape296','radius297','inset299','bleed180','frame18','paper18']);
+  return p.panels.every(a=>Object.keys(a).every(k=>geometry.has(k)||k==='handDraw8'&&a[k]===true&&p.blankStart149===true||Object.hasOwn(d,k)&&JSON.stringify(a[k])===JSON.stringify(d[k])));
+ }
+ function reason(p,s){
+  if(p.illustration24)return 'イラスト原稿では利用できません。';
+  if(layerLocked(p,'frames')||layerLocked(p,'images')||p.panels.some(a=>a.locked))return 'コマ・枠線・画像レイヤーのロックを解除してください。';
+  if(p.panels.some(a=>a.frameErase198?.length))return '枠の一部消しがあるため適用できません。新しいページを利用してください。';
+  if(s.polys.length<p.panels.length&&!isBlankForReduction(p))return 'コマ数を減らすと内容や関連設定が失われる可能性があります。「新しいページに適用」を利用してください。';
+  return '';
+ }
+ function install(p,s){
+  activateFrames196(p);
+  p.layout=s.layout;
+  if(s.free)p.polys=copy(s.polys);else delete p.polys;
+  p.margin=s.margin;p.gutter=s.gutter;
+  for(const [k,v] of [['gutterX18',s.gutterX],['gutterY18',s.gutterY]]){if(v===null)delete p[k];else p[k]=v;}
+  p.panels=s.shapes.map((shape,i)=>{
+   const a=p.panels[i]||newPanel();
+   a.shape296=shape.shape;
+   if(shape.inset)a.inset299=true;else delete a.inset299;
+   if(shape.radius)a.radius297=shape.radius;else delete a.radius297;
+   if(shape.bleed.some(Boolean))a.bleed180=shape.bleed.slice();else delete a.bleed180;
+   return a;
+  });
+ }
+ function complete(p){selected={kind:'panel',index:0};invalidateInk8(p);releaseComposite111();renderAll();scheduleSave();fitLayout150(true);setPen(false);openSheet();renderControls();notify('コマ割りテンプレートを適用しました。「戻す」で取り消せます。');}
+ const prior=renderControls;
+ renderControls=function(){
+  const result=prior.apply(this,arguments),p=page(),root=$('controls'),grid=root?.querySelector('.layout-grid');
+  if(tab!=='layout'||!grid||p.illustration24||$('layoutTemplates355'))return result;
+  const box=document.createElement('section');box.id='layoutTemplates355';box.className='manga18';
+  box.innerHTML='<h3>マイコマ割りテンプレート</h3><p class="hint">配置・形状・余白・間隔だけを保存します。絵、セリフ、背景、枠線の色・太さは保存しません。</p><label for="layoutName355">テンプレート名</label><input id="layoutName355" maxlength="60" placeholder="例：斜め3コマ"><button type="button" id="layoutSave355">テンプレートとして保存</button><label for="layoutList355">保存済みテンプレート</label><select id="layoutList355"></select><div class="row"><button type="button" id="layoutApply355" class="primary">現在のページに適用</button><button type="button" id="layoutNew355">新しいページに適用</button></div><button type="button" id="layoutDelete355" class="danger">テンプレートを削除</button><p id="layoutStatus355" class="hint" role="status" aria-live="polite"></p>';
+  grid.after(box);
+  const name=$('layoutName355'),list=$('layoutList355'),save=$('layoutSave355'),apply=$('layoutApply355'),fresh=$('layoutNew355'),del=$('layoutDelete355'),status=$('layoutStatus355');
+  const current=()=>box.isConnected&&page()===p&&tab==='layout'&&!busy&&!preview&&!bootPending41&&!window.__focus27?.()?.active;
+  const chosen=()=>items.find(x=>x.name===list.value);
+  function sync(){save.disabled=!current();apply.disabled=fresh.disabled=del.disabled=!current()||!chosen();}
+  function refresh(v=''){list.replaceChildren(new Option('選択してください',''));for(const x of items)list.add(new Option(x.name+'（'+x.layout.polys.length+'コマ）',x.name));list.value=v;sync();}
+  list.onchange=sync;refresh();if(!storageOK)status.textContent='端末保存を利用できない場合はセッション内のみ保持されます。';
+  save.onclick=()=>{if(!current())return;const n=name.value.trim();if(!nameOK(n)){status.textContent='名前を1〜60文字で入力してください。';return;}if(items.some(x=>x.name===n)){status.textContent='同名のテンプレートがあります。上書きしません。';return;}if(items.length>=100){status.textContent='最大100件です。';return;}try{const layout=capture(p);status.textContent=persist([...items,{name:n,layout}]);refresh(n);}catch(e){status.textContent=e.message;}};
+  del.onclick=()=>{if(!current()||!chosen())return;status.textContent='削除しました。'+persist(items.filter(x=>x.name!==list.value));refresh();};
+  function request(newTarget){
+   if(!current()||!chosen())return;
+   const item=chosen(),s=normalize(item.layout),rev=revision,work=state;
+   const why=newTarget?(state.pages.length>=300?'1作品300ページまでです。':''):reason(p,s);
+   if(why){status.textContent=why;return;}
+   confirmAction('コマ割りテンプレートを適用しますか？',newTarget?'現在のページの次に空の'+s.polys.length+'コマのページを追加します。絵やセリフは複製しません。':'現在のコマ配置を'+s.polys.length+'コマに変更します。既存の絵・セリフは複製せず、現在のページの内容は残りますが、コマ内の表示範囲が変わる場合があります。上部の「戻す」で取り消せます。',()=>{
+    if(!current()||state!==work||revision!==rev||!items.includes(item))return notify('編集状態が変わりました。テンプレートを選び直してください。');
+    const why=newTarget?(state.pages.length>=300?'1作品300ページまでです。':''):reason(p,s);if(why)return notify(why);
+    finishStroke();
+    if(page()!==p||(!newTarget&&reason(p,s)))return notify("編集状態が変わりました。テンプレートを選び直してください。");
+    checkpoint();
+    let target=p;if(newTarget){target=newPage(s.layout);state.pages.splice(state.current+1,0,target);state.current++;}
+    install(target,s);complete(target);
+   });
+  }
+  apply.onclick=()=>request(false);fresh.onclick=()=>request(true);
   return result;
  };
 })();
