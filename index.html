@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-<link rel="manifest" href="manifest.webmanifest"><title>コマノート STUDIO | 漫画制作スタジオ</title><script>const STUDIO_VERSION = "406.0"; document.title = `コマノート STUDIO ${STUDIO_VERSION} | 漫画制作スタジオ`;</script>
+<link rel="manifest" href="manifest.webmanifest"><title>コマノート STUDIO | 漫画制作スタジオ</title><script>const STUDIO_VERSION = "407.0"; document.title = `コマノート STUDIO ${STUDIO_VERSION} | 漫画制作スタジオ`;</script>
 <style>
 :root{color-scheme:dark;--bg:#171a20;--panel:#22262e;--line:#383e49;--muted:#b2b9c6;--accent:#d9fa82;--ink:#111611;--white:#f7f8fa}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--white);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}body{overscroll-behavior-y:none}button,input,select,textarea{font:inherit}button{border:1px solid var(--line);background:#2a303a;color:var(--white);border-radius:10px;min-height:44px;padding:9px 12px;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.98)}button:disabled{opacity:.37;cursor:default}button.primary{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:750}button.active{border-color:var(--accent);color:var(--accent);background:#343e2c}button.danger{color:#ffb2a8}button.icon{min-width:44px;padding:8px;font-size:20px}input,select,textarea{width:100%;min-width:0;background:#15191f;border:1px solid #444b57;color:var(--white);border-radius:8px;padding:10px;font-size:16px}input[type=range]{padding:0;accent-color:var(--accent);height:36px}input[type=color]{height:44px;padding:4px}textarea{resize:vertical;min-height:90px}label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}h1,h2,h3,p{margin:0}h2{font-size:15px}small{color:var(--muted)}.top{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:#171a20f5;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1}.logo{display:grid;place-items:center;background:var(--accent);color:var(--ink);width:32px;height:32px;border-radius:8px;font-weight:900;font-size:18px;flex-shrink:0}.brand h1{font-size:15px;letter-spacing:.05em;white-space:nowrap}.brand small{font-size:10px;display:block;white-space:nowrap}.top .actions{display:flex;gap:5px}.workspace{max-width:1440px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;min-height:calc(100dvh - 70px)}.main{min-width:0;padding:14px 16px 16px}.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.stage-head .meta{color:var(--muted);font-size:12px}.stage{background:repeating-conic-gradient(#1b1f27 0% 25%,#20252e 0% 50%) 50% / 24px 24px;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;justify-content:center;align-items:center;min-height:240px}.paper{width:min(100%,calc((100dvh - 220px)*.7072),630px);min-width:0;box-shadow:0 10px 30px #0008;background:#fff;line-height:0}canvas{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}.preview canvas{touch-action:pan-y}.toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}.toolbar button{flex:1;white-space:nowrap;font-size:12px}.pages{margin-top:14px}.pages-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.page-list{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 7px}.page-thumb{flex:0 0 63px;padding:4px;min-height:78px;scroll-snap-align:start;display:grid;gap:3px;place-items:center}.page-thumb canvas{width:38px;touch-action:auto;pointer-events:none}.page-thumb span{font-size:10px}.sidebar{border-left:1px solid var(--line);background:#1d2128;padding:14px;min-width:0}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:14px}.tabs button{padding:8px 2px;font-size:12px}.section{display:grid;gap:12px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.hint{font-size:12px;color:var(--muted);line-height:1.6}.field{min-width:0}.row{display:flex;align-items:center;gap:8px}.row>*{min-width:0;flex:1}.row .fixed{flex:0 0 auto}.layout-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.layout-grid button{display:grid;place-items:center;gap:6px;padding:8px 3px;font-size:11px}.mini{width:40px;height:56px;background:#eee;position:relative;display:block;border-radius:2px}.mini i{position:absolute;border:1px solid #252830;background:#b9c0c8}.active .mini i{background:#d9fa82}.notice{padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#292f38;color:var(--muted);font-size:12px}.bubble-types{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.bubble-types button{font-size:12px;padding:8px 3px}.separator{height:1px;background:var(--line)}.status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;background:var(--accent);border-radius:100%}.toast{position:fixed;z-index:30;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#eef1e9;color:#161a17;border-radius:10px;padding:12px 16px;box-shadow:0 6px 25px #0008;max-width:90vw;text-align:center;display:none}.toast.show{display:block}.modal{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.dialog{background:#22262e;border:1px solid var(--line);border-radius:16px;width:min(100%,420px);padding:18px;display:grid;gap:12px;max-height:85dvh;overflow:auto}.dialog h2{font-size:18px}.dialog p{color:var(--muted);font-size:13px}.hidden{display:none!important}.file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.busy{cursor:progress}.bubble-list{display:flex;gap:6px;overflow:auto}.bubble-list button{flex:0 0 auto;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.preview .sidebar,.preview .pages,.preview .toolbar{display:none}.preview .workspace{grid-template-columns:1fr}.preview .paper{width:min(100%,calc((100dvh - 125px)*.7072),850px)}.preview .stage{background:transparent;border:0;padding:4px}.preview .main{padding:8px}.preview .stage-head{margin-bottom:5px}.loading{padding:15px;color:var(--muted)}
 @media(max-width:760px){.workspace{display:block;min-height:0}.main{padding:9px 10px 8px}.stage{padding:8px;min-height:0}.paper{width:min(100%,calc((100dvh - 230px)*.7072),410px);min-width:min(100%,220px)}.top{padding-left:10px;padding-right:10px}.top .actions button{padding:7px 9px;min-height:42px}.top .actions .icon{min-width:38px}.brand h1{font-size:14px}.brand small{font-size:9px}.sidebar{border-left:0;border-top:1px solid var(--line);padding:10px 12px calc(24px + env(safe-area-inset-bottom))}.tabs{position:sticky;top:57px;z-index:5;background:#1d2128;padding:3px 0 8px;margin-bottom:7px}.pages{margin-top:8px}.page-thumb{flex-basis:52px;min-height:62px}.page-thumb canvas{width:29px}.toolbar{margin-top:7px}.toolbar button{padding:6px 4px;min-height:44px}.stage-head{margin-bottom:6px}.layout-grid{grid-template-columns:repeat(4,1fr)}.preview .paper{width:min(100%,calc((100dvh - 130px)*.7072),850px)}}
@@ -12720,6 +12720,174 @@ const innerFrame394=(()=>{
      return original.call(this,{...options,suggestedName:mapped(options.suggestedName,capture(route))},...args);
    };
  }
+})();
+</script>
+<!-- 407.0: continue from unfinished-page warnings with the finished subset -->
+<style>
+#finishWarning407{flex:1 0 100%;display:grid;gap:4px;min-width:0}
+#finishWarning407 p{margin:0;overflow-wrap:anywhere}
+#finishFromWarning407{min-height:44px;white-space:normal}
+#exportGateOverlay182 #preflightGate30:has(#finishFromWarning407){grid-template-rows:auto auto minmax(48px,1fr) auto auto;overflow:auto}
+#unfinishedPanel373:has(#finishFromWarning407){overflow:auto}
+</style>
+<script id="finished-from-warning-407">
+(()=>{
+ 'use strict';
+ const api=window.progress69,host=$('dialog'),mode='complete380';
+ if(!api||!host)return;
+ const done=()=>state.pages.flatMap((p,i)=>api.status(p)===5?[i]:[]);
+ const pad=i=>'P'+String(i+1).padStart(3,'0');
+ let transfer=null,approval=null;
+ function remember(){
+   return {work:state,pages:[...state.pages],statuses:state.pages.map(p=>api.status(p)),
+     epoch:modalEpoch249,revision,saveEpoch:saveEpoch7,ids:done()};
+ }
+ function current(t){
+   return !busy&&!bootPending41&&!exportJob40&&state===t.work&&modalEpoch249===t.epoch&&
+     revision===t.revision&&saveEpoch7===t.saveEpoch&&$('modal').classList.contains('show')&&
+     t.pages.length===state.pages.length&&t.pages.every((p,i)=>p===state.pages[i]&&t.statuses[i]===api.status(p));
+ }
+ function controls(scope,buttonId){
+   const s=$(scope),b=$(buttonId);
+   if(!s||!b||!Array.from(s.options).some(o=>o.value===mode))return null;
+   return ()=>{
+     s.value=mode;
+     s.dispatchEvent(new Event('change',{bubbles:true}));
+     if(b.disabled||b.hidden){notify('完成ページを書き出せません。形式と出力設定を確認してください。');return;}
+     b.click();
+   };
+ }
+ function mount(panel,back,t,run,reason=''){
+   if(!panel||!back||panel.querySelector('#finishFromWarning407'))return;
+   const b=document.createElement('button'),p=document.createElement('p'),wrap=document.createElement('div');
+   wrap.id='finishWarning407';b.id='finishFromWarning407';b.type='button';
+   b.textContent='完成ページだけを書き出す';b.setAttribute('aria-describedby','finishWarningInfo407');
+   p.id='finishWarningInfo407';p.className='hint';
+   b.disabled=!t.ids.length||!run;
+   const integrated=panel.id==='preflightGate30';
+   p.textContent=!t.ids.length?'完成ページがないため選べません。':(!run?reason:
+     '未完成ページを除いた '+t.ids.length+'／'+t.pages.length+'ページを、現在の書き出し設定で出力します。'+
+     (integrated?'表示中の警告は確認済みとして進み、新しい警告だけ再確認します。':''));
+   wrap.append(b,p);back.parentElement.append(wrap);
+   b.onclick=()=>{
+     if(!current(t)||!panel.isConnected){notify('原稿または設定が変わりました。もう一度書き出しを開始してください。');return;}
+     const consent=integrated?{ticket:t,seen:warningLines(panel)}:null;
+     back.click(); // Restore disabled controls/inert exactly as Cancel/Back does.
+     if(panel.isConnected)return;
+     transfer=consent;
+     try{run();}finally{transfer=null;}
+   };
+ }
+ const warningLines=panel=>new Set(Array.from(panel.querySelectorAll('.warningGroups168 li'),li=>li.textContent).filter(s=>s!=='指摘なし'));
+ function target(opts,t){
+   return opts?.indices?.length===t.ids.length&&opts.pages?.length===t.ids.length&&
+     t.ids.every((i,j)=>opts.indices[j]===i&&opts.pages[j]===t.pages[i]);
+ }
+ const confirm=confirmExport30;
+ confirmExport30=function(opts,...args){
+   if(!transfer||!target(opts,transfer.ticket))return confirm.call(this,opts,...args);
+   const a=transfer;
+   approval=a;
+   const clear=()=>{if(approval===a)approval=null;};
+   try{
+     const result=confirm.call(this,opts,...args);
+     Promise.resolve(result).then(clear,clear);
+     return result;
+   }catch(e){clear();throw e;}
+ };
+ const inspect=preflightReport30;
+ preflightReport30=function(opts){
+   const before=$('preflightGate30'),result=inspect.apply(this,arguments);
+   const a=approval;
+   if(a&&target(opts,a.ticket)){
+     approval=null;
+     if(!before)queueMicrotask(()=>{
+       const panel=$('preflightGate30'),go=panel?.lastElementChild?.querySelector('button.primary');
+       if(!go||!current(a.ticket))return;
+       const warnings=warningLines(panel);
+       if(warnings.size&&Array.from(warnings).every(x=>a.seen.has(x)))go.click();
+     });
+     return result;
+   }
+   if(before||!result.out.some(x=>x.kind==='unfinished374'))return result;
+   const t=remember();
+   queueMicrotask(()=>{
+     const panel=$('preflightGate30');
+     if(!panel||!current(t))return;
+     const back=panel.lastElementChild?.querySelector('button');
+     const run=$('batchFormat32')?controls('batchScope40','batchRun32'):
+       $('exFormat')?controls('exScope380','exAll'):null;
+     if(run)mount(panel,back,t,run);
+   });
+   return result;
+ };
+ let packedScroll=null;
+ const buildScroll=scrollZip5;
+ scrollZip5=function(options,...args){
+   const plan=packedScroll;
+   if(!plan)return buildScroll.call(this,options,...args);
+   return buildScroll.call(this,{...options,ps:plan.ids.map(i=>plan.pages[i])},...args);
+ };
+ const emit=download;
+ download=function(blob,name,...args){
+   const t=packedScroll;
+   if(t&&blob?.type==='application/zip'&&name===filename()+'_scroll.zip'){
+     const [a,z]=[t.ids[0],t.ids.at(-1)],span=pad(a)+(a===z?'':'-'+pad(z));
+     const suffix='_縦読み_'+span+'_完成のみ'+t.ids.length+'p.zip',encode=new TextEncoder();
+     let stem=String(t.title).trim().replace(/[<>:"/\\|?*\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]+/gu,'_').replace(/^[.\s]+|[.\s]+$/gu,'')||'manga';
+     if(/^(?:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])(?:\s*\.|$)/iu.test(stem))stem='作品_'+stem;
+     let out='',bytes=encode.encode(suffix).length;
+     for(const c of stem){const n=encode.encode(c).length;if(bytes+n>240)break;out+=c;bytes+=n;}
+     name=(out.replace(/[.\s]+$/gu,'')||'manga')+suffix;
+   }
+   return emit.call(this,blob,name,...args);
+ };
+ function scroll(t){
+   t.title=state.name;
+   const go=$('scrollExport5');
+   if(!go||go.disabled)return;
+   packedScroll=t;
+   const originalLookup=$;
+   const id=go.id;
+   // The 373.0 capture only recognizes the original ID; its own settings and
+   // listener still resolve that control while we invoke the chosen subset.
+   $=function(key){return key===id?go:originalLookup(key);};
+   go.id='scrollSubsetAction407';
+   try{go.click();}finally{go.id=id;$=originalLookup;}
+   // If the original click was valid it sets busy and disables its button before the first await.
+   if(!go.disabled){packedScroll=null;return;}
+   const Observer=window.__studioBoot81?.MutationObserver||MutationObserver;
+   const watcher=new Observer(()=>{if(!go.isConnected||!go.disabled){watcher.disconnect();packedScroll=null;}});
+   watcher.observe(host,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+ }
+ function standalone(){
+   const panel=$('unfinishedPanel373'),back=$('unfinishedCancel373');
+   if(!panel||!back||panel.querySelector('#finishFromWarning407'))return;
+   const t=remember();
+   const run=$('largeRun60')?controls('largeScope380','largeCompleteRun380'):
+     $('scrollExport5')?()=>scroll(t):null;
+   mount(panel,back,t,run,'この納品形式は全ページ出力専用です。完成ページだけ必要な場合は通常・一括書き出しをご利用ください。');
+ }
+ // 373.0 already traps Tab among its three controls. Add the new button after Continue
+ // without replacing the original Escape/background/restore behavior.
+ let focusStep=null;
+ window.addEventListener('focusin',e=>{
+   const panel=$('unfinishedPanel373');
+   if(panel?.contains(e.target))focusStep={from:e.relatedTarget?.id,to:e.target.id};
+   else focusStep=null;
+ },true);
+ window.addEventListener('keyup',e=>{
+   if(e.key!=='Tab')return;
+   const next=$('unfinishedPanel373')?.querySelector('#finishFromWarning407'),step=focusStep;
+   focusStep=null;
+   if(!next||next.disabled||step?.to!==document.activeElement?.id)return;
+   if((!e.shiftKey&&step.from==='unfinishedContinue373'&&step.to==='unfinishedList373')||
+      (e.shiftKey&&step.from==='unfinishedList373'&&step.to==='unfinishedContinue373'))
+     next.focus({preventScroll:true});
+ },true);
+ const Observer=window.__studioBoot81?.MutationObserver||MutationObserver;
+ new Observer(records=>{if(records.some(r=>Array.from(r.addedNodes).some(n=>n.id==='unfinishedExport373')))standalone();})
+   .observe(document.body,{childList:true});
 })();
 </script>
 </body></html>
